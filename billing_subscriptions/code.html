@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Billing &amp; Subscription | Farmy AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+        @font-face {
+            font-family: 'Geist';
+            src: url('https://cdn.jsdelivr.net/npm/geist@1.0.3/dist/fonts/geist-sans/Geist-Regular.woff2') format('woff2');
+            font-weight: 400;
+        }
+        @font-face {
+            font-family: 'Geist';
+            src: url('https://cdn.jsdelivr.net/npm/geist@1.0.3/dist/fonts/geist-sans/Geist-Medium.woff2') format('woff2');
+            font-weight: 500;
+        }
+        @font-face {
+            font-family: 'Geist';
+            src: url('https://cdn.jsdelivr.net/npm/geist@1.0.3/dist/fonts/geist-sans/Geist-SemiBold.woff2') format('woff2');
+            font-weight: 600;
+        }
+        @font-face {
+            font-family: 'Geist';
+            src: url('https://cdn.jsdelivr.net/npm/geist@1.0.3/dist/fonts/geist-sans/Geist-Black.woff2') format('woff2');
+            font-weight: 900;
+        }
+
+        body {
+            background-color: #050505;
+            color: #FFFFFF;
+            font-family: 'Geist', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glass-panel {
+            background: #0A0A0A;
+            border: 1px solid #1A1A1A;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #1A1A1A;
+            border-radius: 0px;
+        }
+        
+        .premium-border {
+            border: 1px solid #FFFFFF;
+        }
+
+        .accent-teal { color: #2DD4BF; }
+        .accent-amber { color: #F59E0B; }
+        .accent-red { color: #EF4444; }
+        
+        .bg-accent-teal { background-color: #2DD4BF; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "background": "#050505",
+                      "primary": "#FFFFFF",
+                      "on-primary": "#000000",
+                      "surface": "#0A0A0A",
+                      "on-surface": "#FFFFFF",
+                      "on-surface-variant": "#A1A1AA",
+                      "outline": "#27272A",
+                      "outline-variant": "#1A1A1A",
+                      "surface-container-lowest": "#050505",
+                      "surface-container-low": "#0A0A0A",
+                      "surface-container": "#0F0F0F",
+                      "surface-container-high": "#141414",
+                      "surface-container-highest": "#1A1A1A",
+                      "teal": "#2DD4BF",
+                      "amber": "#F59E0B",
+                      "red": "#EF4444"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0px",
+                      "lg": "0px",
+                      "xl": "0px",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "16px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "32px",
+                      "unit": "4px",
+                      "container-max": "1440px",
+                      "stack-xs": "4px",
+                      "stack-sm": "8px",
+                      "stack-md": "16px",
+                      "stack-lg": "24px",
+                      "stack-xl": "32px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Geist"],
+                      "display": ["Geist"],
+                      "body-md": ["Geist"],
+                      "headline-lg": ["Geist"],
+                      "label-sm": ["Geist"],
+                      "mono": ["jetbrainsMono"],
+                      "headline-lg-mobile": ["Geist"],
+                      "body-lg": ["Geist"]
+              },
+              "fontSize": {
+                      "headline-md": ["20px", { "lineHeight": "1.4", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+                      "display": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600" }],
+                      "body-md": ["14px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }],
+                      "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.03em", "fontWeight": "600" }],
+                      "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                      "mono": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                      "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                      "body-lg": ["16px", { "lineHeight": "1.6", "letterSpacing": "-0.01em", "fontWeight": "400" }]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary selection:text-on-primary min-h-screen pb-24 md:pb-0">
+<!-- TopAppBar Shell -->
+<header class="bg-background/80 backdrop-blur-md fixed top-0 w-full z-50 border-b border-outline-variant flex justify-between items-center px-margin-desktop h-12">
+<div class="flex items-center gap-stack-sm">
+<span class="material-symbols-outlined text-primary">agriculture</span>
+<h1 class="font-display text-headline-md font-bold tracking-tighter text-on-surface uppercase">Farmy AI</h1>
+</div>
+<div class="flex items-center gap-stack-md">
+<div class="hidden md:flex gap-stack-md items-center mr-stack-lg">
+<a class="font-display text-label-sm text-on-surface-variant hover:text-on-surface transition-colors uppercase tracking-widest" href="#">Workspace</a>
+<a class="font-display text-label-sm text-on-surface-variant hover:text-on-surface transition-colors uppercase tracking-widest" href="#">Insights</a>
+<a class="font-display text-label-sm text-on-surface transition-colors font-medium uppercase tracking-widest border-b border-primary" href="#">Billing</a>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-white transition-colors">search</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-white transition-colors">account_circle</button>
+</div>
+</header>
+<div class="flex pt-12 min-h-screen">
+<!-- NavigationDrawer Shell (Desktop Only) -->
+<nav class="hidden md:flex h-screen w-64 fixed left-0 top-0 bg-surface-container-lowest border-r border-outline-variant flex flex-col p-gutter gap-stack-md z-40 pt-16">
+<div class="flex items-center gap-stack-md p-stack-sm mb-stack-md border border-outline-variant">
+<div class="w-10 h-10 bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">spa</span>
+</div>
+<div>
+<h3 class="font-display text-body-md font-bold leading-tight uppercase tracking-tight">Farmy OS</h3>
+<p class="font-display text-label-sm text-on-surface-variant uppercase">Pro Tier</p>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-stack-md p-stack-sm text-on-surface-variant hover:text-white hover:bg-surface-container-high transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-display text-label-sm uppercase tracking-widest">Workspace</span>
+</a>
+<a class="flex items-center gap-stack-md p-stack-sm text-on-surface-variant hover:text-white hover:bg-surface-container-high transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-display text-label-sm uppercase tracking-widest">Automation</span>
+</a>
+<a class="flex items-center gap-stack-md p-stack-sm text-on-surface-variant hover:text-white hover:bg-surface-container-high transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="font-display text-label-sm uppercase tracking-widest">Monitor</span>
+</a>
+<a class="flex items-center gap-stack-md p-stack-sm text-on-surface-variant hover:text-white hover:bg-surface-container-high transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined">database</span>
+<span class="font-display text-label-sm uppercase tracking-widest">Knowledge</span>
+</a>
+</div>
+<div class="mt-auto">
+<div class="p-stack-sm bg-surface-container-low border border-outline-variant mb-stack-md">
+<div class="flex justify-between items-center mb-stack-xs">
+<span class="text-label-sm font-display text-on-surface-variant uppercase tracking-widest">Credits</span>
+<span class="text-label-sm font-mono text-primary">82%</span>
+</div>
+<div class="h-[2px] w-full bg-outline-variant overflow-hidden">
+<div class="h-full bg-primary w-[82%]"></div>
+</div>
+</div>
+<div class="flex items-center justify-between p-stack-sm text-on-surface-variant border-t border-outline-variant">
+<span class="font-mono text-[10px] uppercase">⌘K Search</span>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 p-margin-mobile md:p-margin-desktop max-w-container-max mx-auto w-full">
+<!-- Page Header -->
+<div class="mb-stack-xl">
+<h2 class="font-display text-headline-lg-mobile md:text-headline-lg mb-stack-xs uppercase font-bold tracking-tight">Billing &amp; Subscription</h2>
+<p class="font-display text-body-md text-on-surface-variant max-w-2xl">Lean architecture for organizational usage, credit allocation, and subscription parameters.</p>
+</div>
+<!-- Dashboard Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Usage Overview Card -->
+<div class="lg:col-span-8 flex flex-col gap-gutter">
+<section class="glass-panel p-gutter border border-outline-variant">
+<div class="flex justify-between items-start mb-stack-lg">
+<div>
+<div class="inline-flex items-center px-2 py-0.5 bg-primary text-on-primary text-[10px] font-bold mb-stack-xs uppercase tracking-widest">Active Plan</div>
+<h3 class="font-display text-headline-md font-bold uppercase tracking-tight">Professional Tier</h3>
+</div>
+<div class="text-right">
+<p class="text-label-sm text-on-surface-variant font-display mb-stack-xs uppercase">Renews Oct 12, 2024</p>
+<button class="text-primary text-label-sm font-medium hover:underline transition-all uppercase tracking-widest">Invoices</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-stack-lg">
+<!-- Metric 1 -->
+<div>
+<div class="flex justify-between items-end mb-stack-xs">
+<span class="text-label-sm text-on-surface-variant font-display uppercase tracking-widest">AI Credits</span>
+<span class="font-mono text-body-md">12.4k / 15k</span>
+</div>
+<div class="h-[2px] w-full bg-outline-variant overflow-hidden">
+<div class="h-full bg-primary w-[83%]"></div>
+</div>
+<p class="text-[10px] mt-stack-xs font-mono text-on-surface-variant uppercase">83.2% Utilization</p>
+</div>
+<!-- Metric 2 -->
+<div>
+<div class="flex justify-between items-end mb-stack-xs">
+<span class="text-label-sm text-on-surface-variant font-display uppercase tracking-widest">Automations</span>
+<span class="font-mono text-body-md">45 / 50</span>
+</div>
+<div class="h-[2px] w-full bg-outline-variant overflow-hidden">
+<div class="h-full bg-amber w-[90%]"></div>
+</div>
+<p class="text-[10px] mt-stack-xs font-mono text-amber uppercase">Heavy Load</p>
+</div>
+<!-- Metric 3 -->
+<div>
+<div class="flex justify-between items-end mb-stack-xs">
+<span class="text-label-sm text-on-surface-variant font-display uppercase tracking-widest">Storage</span>
+<span class="font-mono text-body-md">4.2 / 10 GB</span>
+</div>
+<div class="h-[2px] w-full bg-outline-variant overflow-hidden">
+<div class="h-full bg-teal w-[42%]"></div>
+</div>
+<p class="text-[10px] mt-stack-xs font-mono text-teal uppercase">Stable</p>
+</div>
+</div>
+</section>
+<!-- History / Activity Table -->
+<section class="glass-panel p-gutter border border-outline-variant">
+<h4 class="font-display text-label-sm font-bold mb-stack-md uppercase tracking-widest">Recent Transactions</h4>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant">
+<th class="py-3 px-2 text-[10px] text-on-surface-variant font-medium uppercase tracking-widest">Date</th>
+<th class="py-3 px-2 text-[10px] text-on-surface-variant font-medium uppercase tracking-widest">Description</th>
+<th class="py-3 px-2 text-[10px] text-on-surface-variant font-medium uppercase tracking-widest">Amount</th>
+<th class="py-3 px-2 text-[10px] text-on-surface-variant font-medium uppercase tracking-widest">Status</th>
+</tr>
+</thead>
+<tbody class="font-mono text-body-md">
+<tr class="border-b border-outline-variant hover:bg-surface-container transition-colors">
+<td class="py-4 px-2">SEP 12, 2024</td>
+<td class="py-4 px-2">Professional - Monthly</td>
+<td class="py-4 px-2">$49.00</td>
+<td class="py-4 px-2"><span class="text-teal">PAID</span></td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container transition-colors">
+<td class="py-4 px-2">AUG 12, 2024</td>
+<td class="py-4 px-2">Professional - Monthly</td>
+<td class="py-4 px-2">$49.00</td>
+<td class="py-4 px-2"><span class="text-teal">PAID</span></td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-4 px-2">JUL 28, 2024</td>
+<td class="py-4 px-2">Credits Add-on (5k)</td>
+<td class="py-4 px-2">$15.00</td>
+<td class="py-4 px-2"><span class="text-teal">PAID</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- Secondary Info Section -->
+<div class="lg:col-span-4 flex flex-col gap-gutter">
+<div class="glass-panel p-gutter border border-outline-variant">
+<h4 class="font-display text-label-sm font-bold mb-stack-md flex items-center justify-between uppercase tracking-widest">
+                        Payment Method
+                        <button class="material-symbols-outlined text-on-surface-variant text-sm">edit</button>
+</h4>
+<div class="flex items-center gap-stack-md p-stack-sm bg-surface-container-high border border-outline-variant mb-stack-md">
+<div class="w-12 h-8 bg-black flex items-center justify-center border border-outline">
+<span class="font-mono text-[10px] font-bold text-white italic">VISA</span>
+</div>
+<div class="flex-1">
+<p class="font-mono text-body-md">•••• 4242</p>
+<p class="text-[10px] text-on-surface-variant uppercase">Exp 04/28</p>
+</div>
+</div>
+<button class="w-full py-2 border border-outline hover:bg-surface-container-highest transition-all font-display text-label-sm text-on-surface uppercase tracking-widest">Billing Portal</button>
+</div>
+<div class="glass-panel p-gutter border border-outline-variant flex flex-col items-center justify-center h-[240px]">
+<div class="text-center">
+<p class="text-[10px] text-on-surface-variant font-display mb-2 uppercase tracking-widest">Efficiency</p>
+<h3 class="text-5xl font-mono font-bold text-primary">9.4</h3>
+<p class="text-[10px] text-teal font-display mt-2 uppercase tracking-widest">Optimal State</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Subscription Plans Section -->
+<div class="mt-stack-xl md:mt-24 mb-12">
+<div class="text-center mb-stack-xl">
+<h2 class="font-display text-headline-lg font-bold mb-stack-xs uppercase tracking-tight">Scale Infrastructure</h2>
+<p class="font-display text-body-md text-on-surface-variant">Production-grade compute tiers for AI orchestration.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Creator Tier -->
+<div class="glass-panel p-gutter border border-outline-variant flex flex-col transition-all duration-300">
+<div class="mb-stack-lg">
+<h3 class="font-display text-headline-md font-bold mb-stack-xs uppercase tracking-tight">Creator</h3>
+<p class="text-on-surface-variant text-body-md h-12">Essential infrastructure for independent developers.</p>
+</div>
+<div class="mb-stack-lg">
+<div class="flex items-baseline gap-stack-xs">
+<span class="text-4xl font-mono font-bold">$19</span>
+<span class="text-on-surface-variant font-display text-label-sm uppercase">/mo</span>
+</div>
+</div>
+<ul class="flex flex-col gap-stack-sm mb-stack-lg flex-1">
+<li class="flex items-center gap-stack-sm text-label-sm uppercase tracking-wider"><span class="material-symbols-outlined text-primary text-[16px]">check</span> 5k Credits /mo</li>
+<li class="flex items-center gap-stack-sm text-label-sm uppercase tracking-wider"><span class="material-symbols-outlined text-primary text-[16px]">check</span> 10 Automations</li>
+<li class="flex items-center gap-stack-sm text-label-sm uppercase tracking-wider"><span class="material-symbols-outlined text-primary text-[16px]">check</span> 2 GB Store</li>
+<li class="flex items-center gap-stack-sm text-label-sm uppercase tracking-wider text-on-surface-variant/30"><span class="material-symbols-outlined text-[16px]">close</span> Priority Support</li>
+</ul>
+<button class="w-full py-3 border border-outline hover:bg-surface-container-high transition-all font-display text-label-sm font-bold uppercase tracking-widest">Switch</button>
+</div>
+<!-- Professional Tier (Current) -->
+<div class="bg-surface-container-lowest p-gutter border-2 border-primary flex flex-col relative">
+<div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-on-primary px-3 py-1 text-[10px] font-black uppercase tracking-widest">Current</div>
+<div class="mb-stack-lg">
+<h3 class="font-display text-headline-md font-bold mb-stack-xs uppercase tracking-tight">Professional</h3>
+<p class="text-on-surface-variant text-body-md h-12">Scalable orchestration for high-performance users.</p>
+</div>
+<div class="mb-stack-lg">
+<div class="flex items-baseline gap-stack-xs">
+<span class="text-4xl font-mono font-bold">$49</span>
+<span class="text-on-surface-variant font-display text-label-sm uppercase">/mo</span>
+</div>
+</div>
+<ul class="flex flex-col gap-stack-sm mb-stack-lg flex-1">
+<li class="flex items-center gap-stack-sm text-label-sm uppercase tracking-wider"><span class="material-symbols-outlined text-primary text-[16px]">check</span> 15k Credits /mo</li>
+<li class="flex items-center gap-stack-sm text-label-sm uppercase tracking-wider"><span class="material-symbols-outlined text-primary text-[16px]">check</span> 50 Automations</li>
+<li class="flex items-center gap-stack-sm text-label-sm uppercase tracking-wider"><span class="material-symbols-outlined text-primary text-[16px]">check</span> 10 GB Store</li>
+<li class="flex items-center gap-stack-sm text-label-sm uppercase tracking-wider"><span class="material-symbols-outlined text-primary text-[16px]">check</span> Pro Orchestrator</li>
+</ul>
+<button class="w-full py-3 bg-outline-variant text-on-surface-variant font-display text-label-sm font-bold uppercase tracking-widest cursor-not-allowed" disabled="">Active</button>
+</div>
+<!-- Enterprise Tier -->
+<div class="bg-white p-gutter flex flex-col border border-white">
+<div class="mb-stack-lg">
+<div class="flex items-center justify-between">
+<h3 class="font-display text-headline-md font-bold mb-stack-xs text-black uppercase tracking-tight">Enterprise</h3>
+<span class="text-[9px] bg-black text-white px-1.5 py-0.5 font-bold uppercase tracking-widest">Recommended</span>
+</div>
+<p class="text-zinc-600 text-body-md h-12">High-performance fleets for production-scale AI operations.</p>
+</div>
+<div class="mb-stack-lg">
+<div class="flex items-baseline gap-stack-xs">
+<span class="text-4xl font-mono font-bold text-black">$149</span>
+<span class="text-zinc-500 font-display text-label-sm uppercase">/mo</span>
+</div>
+</div>
+<ul class="flex flex-col gap-stack-sm mb-stack-lg flex-1">
+<li class="flex items-center gap-stack-sm text-label-sm uppercase tracking-wider text-black font-medium"><span class="material-symbols-outlined text-[16px]">check</span> 100k Credits /mo</li>
+<li class="flex items-center gap-stack-sm text-label-sm uppercase tracking-wider text-black font-medium"><span class="material-symbols-outlined text-[16px]">check</span> Unlimited Auto</li>
+<li class="flex items-center gap-stack-sm text-label-sm uppercase tracking-wider text-black font-medium"><span class="material-symbols-outlined text-[16px]">check</span> 500 GB Tier</li>
+<li class="flex items-center gap-stack-sm text-label-sm uppercase tracking-wider text-black font-medium"><span class="material-symbols-outlined text-[16px]">check</span> 24/7 Support</li>
+</ul>
+<button class="w-full py-3 bg-black text-white hover:bg-zinc-800 transition-all font-display text-label-sm font-bold uppercase tracking-widest">Upgrade</button>
+</div>
+</div>
+</div>
+<!-- Bottom Disclaimer -->
+<div class="mt-12 p-gutter border-t border-outline-variant text-center">
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest max-w-xl mx-auto leading-relaxed">
+                Pricing in USD. Taxes applicable by jurisdiction. 
+                <a class="text-primary hover:underline" href="#">Service Level Agreement (v2.0)</a>
+</p>
+</div>
+</main>
+</div>
+<!-- BottomNavBar Shell (Mobile Only) -->
+<nav class="fixed bottom-0 w-full z-50 lg:hidden bg-background/80 backdrop-blur-xl border-t border-outline-variant flex justify-around items-center h-14 px-margin-mobile">
+<a class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-white p-2 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">bolt</span>
+<span class="text-[9px] font-bold uppercase tracking-widest">Active</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-white p-2 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">terminal</span>
+<span class="text-[9px] font-bold uppercase tracking-widest">Console</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-white p-2 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">history</span>
+<span class="text-[9px] font-bold uppercase tracking-widest">Logs</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary p-2 border-t-2 border-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="text-[9px] font-bold uppercase tracking-widest">Billing</span>
+</a>
+</nav>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const bars = document.querySelectorAll('.h-full');
+        bars.forEach(bar => {
+            const target = bar.style.width;
+            bar.style.width = '0%';
+            setTimeout(() => {
+                bar.style.transition = 'width 1s cubic-bezier(0.2, 0, 0, 1)';
+                bar.style.width = target;
+            }, 100);
+        });
+    });
+</script>
+</body></html>

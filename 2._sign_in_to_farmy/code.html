@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sign In | Farmy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        @font-face {
+            font-family: 'Geist';
+            src: url('https://cdn.jsdelivr.net/npm/geist-font@1.1.0/fonts/geist-sans/Geist-Regular.woff2') format('woff2');
+            font-weight: 400;
+        }
+        @font-face {
+            font-family: 'Geist';
+            src: url('https://cdn.jsdelivr.net/npm/geist-font@1.1.0/fonts/geist-sans/Geist-Medium.woff2') format('woff2');
+            font-weight: 500;
+        }
+        @font-face {
+            font-family: 'Geist';
+            src: url('https://cdn.jsdelivr.net/npm/geist-font@1.1.0/fonts/geist-sans/Geist-SemiBold.woff2') format('woff2');
+            font-weight: 600;
+        }
+        @font-face {
+            font-family: 'jetbrainsMono';
+            src: url('https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.0/files/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+        }
+
+        body {
+            font-family: 'Geist', sans-serif;
+            background-color: #050505;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .lean-panel {
+            background-color: #050505;
+            border: 1px solid #1A1A1A;
+        }
+
+        /* Strict 4px spacing scale and high-performance shadows */
+        .input-focus-glow:focus-within {
+            border-color: #FFFFFF;
+            box-shadow: 0 0 0 1px #FFFFFF;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "background": "#050505",
+                "surface": "#050505",
+                "surface-container": "#0D0D0D",
+                "surface-container-high": "#141414",
+                "surface-container-low": "#0A0A0A",
+                "primary": "#FFFFFF",
+                "on-primary": "#000000",
+                "secondary": "#808080",
+                "outline": "#1A1A1A",
+                "outline-variant": "#262626",
+                "on-surface": "#FFFFFF",
+                "on-surface-variant": "#A1A1A1",
+                "error": "#FF3B30",
+                "accent-teal": "#5AC8FA",
+                "accent-amber": "#FFCC00"
+              },
+              "borderRadius": {
+                "DEFAULT": "0px",
+                "lg": "0px",
+                "xl": "0px",
+                "full": "9999px"
+              },
+              "spacing": {
+                "margin-desktop": "32px",
+                "gutter": "16px",
+                "stack-md": "16px",
+                "unit": "4px",
+                "stack-sm": "8px",
+                "stack-xs": "4px",
+                "stack-lg": "24px",
+                "margin-mobile": "16px",
+                "container-max": "1440px"
+              },
+              "fontFamily": {
+                "mono": ["jetbrainsMono"],
+                "display": ["Geist"],
+                "headline-md": ["Geist"],
+                "headline-lg-mobile": ["Geist"],
+                "body-lg": ["Geist"],
+                "headline-lg": ["Geist"],
+                "body-md": ["Geist"],
+                "label-sm": ["Geist"]
+              },
+              "fontSize": {
+                "mono": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                "headline-md": ["20px", {"lineHeight": "1.4", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                "body-lg": ["16px", {"lineHeight": "1.6", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.03em", "fontWeight": "600"}],
+                "body-md": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body {
+            min-height: 100dvh;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface flex items-center justify-center p-6 antialiased">
+<main class="w-full max-w-[400px]">
+<div class="lean-panel p-stack-lg flex flex-col gap-stack-lg border border-outline">
+<!-- Brand & Heading -->
+<div class="flex flex-col gap-stack-sm items-center text-center">
+<div class="w-12 h-12 bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[28px]" style="font-variation-settings: 'FILL' 1;">agriculture</span>
+</div>
+<div class="flex flex-col gap-1">
+<h1 class="text-headline-lg font-headline-lg tracking-tighter uppercase">Farmy</h1>
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-[0.1em]">High-Performance Workspace</p>
+</div>
+</div>
+<!-- Auth Form -->
+<form class="flex flex-col gap-stack-md" id="loginForm" onsubmit="return false">
+<!-- Email Field -->
+<div class="flex flex-col gap-stack-xs">
+<label class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider" for="email">Email Address</label>
+<div class="relative group border border-outline-variant focus-within:border-primary transition-colors">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">mail</span>
+<input class="w-full bg-transparent border-none px-10 py-3 text-body-md font-body-md text-on-surface placeholder:text-neutral-700 focus:ring-0 transition-all" id="email" placeholder="name@company.com" required="" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col gap-stack-xs">
+<label class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider" for="password">Security Key</label>
+<div class="relative group border border-outline-variant focus-within:border-primary transition-colors">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">lock</span>
+<input class="w-full bg-transparent border-none px-10 py-3 text-body-md font-body-md text-on-surface placeholder:text-neutral-700 focus:ring-0 transition-all" id="password" placeholder="••••••••" required="" type="password"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface transition-colors" onclick="togglePassword()" type="button">
+<span class="material-symbols-outlined text-[18px]" id="passIcon">visibility</span>
+</button>
+</div>
+<!-- Validation State Message -->
+<div class="hidden flex items-center gap-2 mt-1" id="validationMsg">
+<span class="material-symbols-outlined text-[14px] text-error">error</span>
+<p class="text-label-sm font-label-sm text-error uppercase tracking-tighter">Access Denied: Record not found</p>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center justify-between py-1">
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="h-4 w-4 rounded-none border-outline-variant bg-transparent text-primary focus:ring-0 focus:ring-offset-0 transition-all" type="checkbox"/>
+<span class="text-label-sm font-label-sm text-on-surface-variant group-hover:text-on-surface transition-colors">REMEMBER SESSION</span>
+</label>
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors underline underline-offset-4" href="#">FORGOT KEY?</a>
+</div>
+<!-- Primary CTA -->
+<button class="w-full bg-primary text-on-primary font-semibold py-4 text-label-sm uppercase tracking-[0.2em] hover:bg-neutral-200 active:bg-neutral-300 transition-all flex items-center justify-center gap-2" id="submitBtn" type="submit">
+                Authorize Access
+                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</form>
+<!-- Divider -->
+<div class="flex items-center gap-4 py-2">
+<div class="h-[1px] bg-outline-variant flex-grow"></div>
+<span class="text-label-sm font-label-sm text-on-surface-variant opacity-50 uppercase">Secured OAuth</span>
+<div class="h-[1px] bg-outline-variant flex-grow"></div>
+</div>
+<!-- Social Login Grid -->
+<div class="grid grid-cols-4 gap-2">
+<button class="flex items-center justify-center h-12 border border-outline-variant hover:bg-surface-container-high transition-colors group">
+<img class="w-5 h-5 invert brightness-0 group-hover:brightness-100 transition-all opacity-50 group-hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZ8w79pKwdUmj0_lPOB3xCl2CLeSx2o2ZYyt6t-R-cK_FFXxo1IHcCxwSAiuxm4CTKK1UoVbrQABgvlfQz-kwqvn859AI9KSu6U0roedaxXsXs8g_Ge9eurWjA8q_NQg3JD1Xdx76BDe-RQxX7gSnURT87dOBSmNFD8i15Zoe7Ny3mMd4JeaAEPbwAibQtjMt5SnPB4MSiaSxLIP0v7LS3aUMox_6hIEaZv5E0AELsR9-6xbZCIb30WrpbJGyRr8Des3I7Qv55aVY"/>
+</button>
+<button class="flex items-center justify-center h-12 border border-outline-variant hover:bg-surface-container-high transition-colors group">
+<svg class="w-5 h-5 fill-on-surface-variant group-hover:fill-primary opacity-50 group-hover:opacity-100" viewbox="0 0 23 23"><path d="M0 0h11v11H0zM12 0h11v11H12zM0 12h11v11H0zM12 12h11v11H12z"></path></svg>
+</button>
+<button class="flex items-center justify-center h-12 border border-outline-variant hover:bg-surface-container-high transition-colors group">
+<svg class="w-5 h-5 fill-on-surface-variant group-hover:fill-primary opacity-50 group-hover:opacity-100" viewbox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg>
+</button>
+<button class="flex items-center justify-center h-12 border border-outline-variant hover:bg-surface-container-high transition-colors group">
+<svg class="w-5 h-5 fill-on-surface-variant group-hover:fill-primary opacity-50 group-hover:opacity-100" viewbox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"></path></svg>
+</button>
+</div>
+<!-- Footer Link -->
+<div class="text-center">
+<p class="text-body-md font-body-md text-on-surface-variant">
+                Unregistered identity? 
+                <a class="text-primary font-semibold hover:underline transition-all underline-offset-4" href="#">Establish Credentials</a>
+</p>
+</div>
+</div>
+<!-- Utility Links -->
+<div class="mt-8 flex justify-center gap-6 text-label-sm font-label-sm text-on-surface-variant uppercase tracking-widest opacity-60">
+<a class="hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms</a>
+<a class="hover:text-primary transition-colors" href="#">Support</a>
+</div>
+</main>
+<script>
+    function togglePassword() {
+        const input = document.getElementById('password');
+        const icon = document.getElementById('passIcon');
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.innerText = 'visibility_off';
+        } else {
+            input.type = 'password';
+            icon.innerText = 'visibility';
+        }
+    }
+
+    const emailInput = document.getElementById('email');
+    const submitBtn = document.getElementById('submitBtn');
+    const validationMsg = document.getElementById('validationMsg');
+
+    submitBtn.addEventListener('click', (e) => {
+        if(emailInput.value.length > 0) {
+            validationMsg.classList.remove('hidden');
+            emailInput.closest('.group').classList.add('border-error');
+            emailInput.closest('.group').classList.remove('border-outline-variant');
+        }
+    });
+
+    emailInput.addEventListener('input', () => {
+        validationMsg.classList.add('hidden');
+        emailInput.closest('.group').classList.remove('border-error');
+        emailInput.closest('.group').classList.add('border-outline-variant');
+    });
+</script>
+</body></html>

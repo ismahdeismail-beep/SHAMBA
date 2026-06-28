@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Farmy Admin Portal - System Oversight</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+        @font-face {
+            font-family: 'Geist';
+            src: url('https://cdn.jsdelivr.net/npm/geist@1.0.3/dist/fonts/geist-sans/Geist-Regular.woff2') format('woff2');
+        }
+        body {
+            font-family: 'Geist', sans-serif;
+            background-color: #050505;
+            color: #FFFFFF;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+        }
+        .status-pulse {
+            position: relative;
+        }
+        .status-pulse::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: currentColor;
+            opacity: 0.3;
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.3; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+        .lean-border {
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .grid-bg {
+            background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#FFFFFF",
+                        "background": "#050505",
+                        "surface": "#0A0A0A",
+                        "surface-elevated": "#121212",
+                        "outline": "rgba(255,255,255,0.1)",
+                        "on-surface": "#FFFFFF",
+                        "on-surface-variant": "#888888",
+                        "accent-teal": "#00FFC2",
+                        "accent-amber": "#FFB800",
+                        "accent-red": "#FF4B4B"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "sm": "2px",
+                        "md": "4px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "stack-xs": "4px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "stack-lg": "24px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "display": ["Geist"],
+                        "body": ["Geist"],
+                        "mono": ["JetBrains Mono"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-background border-b border-outline h-12 flex justify-between items-center px-margin-mobile md:px-margin-desktop">
+<div class="flex items-center gap-stack-md">
+<span class="material-symbols-outlined text-primary" data-icon="agriculture">agriculture</span>
+<span class="font-display text-sm font-bold tracking-widest uppercase">Farmy AI</span>
+<span class="border border-outline text-[10px] px-2 py-0.5 font-mono uppercase tracking-tighter">Production_v2.0</span>
+</div>
+<div class="flex items-center gap-stack-lg">
+<div class="hidden md:flex items-center gap-stack-md mr-4 font-mono text-[10px]">
+<span class="text-accent-teal">● KERNEL_OK</span>
+<span class="text-on-surface-variant">UPTIME: 334:12:08</span>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="search">search</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="notifications">notifications</button>
+<div class="w-6 h-6 border border-outline flex items-center justify-center bg-surface">
+<span class="material-symbols-outlined text-[16px]" data-icon="person">person</span>
+</div>
+</div>
+</header>
+<!-- Desktop Sidebar Navigation -->
+<aside class="hidden lg:flex h-screen w-64 fixed left-0 top-0 border-r border-outline flex-col pt-16 p-stack-lg gap-stack-lg bg-background">
+<div class="space-y-1">
+<div class="bg-white text-black p-2 flex items-center gap-3 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-xs font-bold uppercase tracking-wider">Overview</span>
+</div>
+<div class="text-on-surface-variant hover:bg-surface-elevated p-2 flex items-center gap-3 cursor-pointer transition-colors">
+<span class="material-symbols-outlined" data-icon="lan">lan</span>
+<span class="text-xs font-medium uppercase tracking-wider">Topology</span>
+</div>
+<div class="text-on-surface-variant hover:bg-surface-elevated p-2 flex items-center gap-3 cursor-pointer transition-colors">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+<span class="text-xs font-medium uppercase tracking-wider">Firewall</span>
+</div>
+<div class="text-on-surface-variant hover:bg-surface-elevated p-2 flex items-center gap-3 cursor-pointer transition-colors">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+<span class="text-xs font-medium uppercase tracking-wider">CLI_Terminal</span>
+</div>
+</div>
+<div class="mt-auto pt-4 border-t border-outline">
+<div class="flex justify-between text-[10px] font-mono text-on-surface-variant mb-2">
+<span>MEM_USAGE</span>
+<span>42.8 GB</span>
+</div>
+<div class="h-[2px] bg-surface-elevated">
+<div class="h-full bg-accent-teal w-2/3"></div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="lg:pl-64 pt-16 pb-20 px-margin-mobile md:px-margin-desktop min-h-screen grid-bg">
+<div class="max-w-container-max mx-auto py-stack-lg">
+<!-- Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-stack-md mb-10">
+<div>
+<h1 class="font-display text-2xl font-black tracking-tight uppercase mb-1">System Monitoring</h1>
+<p class="text-on-surface-variant text-xs font-mono uppercase tracking-widest">Real-time infrastructure diagnostic layer</p>
+</div>
+<div class="flex gap-2">
+<button class="border border-outline bg-surface-elevated px-3 py-1.5 flex items-center gap-2 hover:bg-white hover:text-black transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="sync">sync</span>
+<span class="font-mono text-[10px] font-bold">RE_FETCH</span>
+</button>
+<button class="bg-primary text-black px-3 py-1.5 flex items-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-sm" data-icon="file_download">file_download</span>
+<span class="font-mono text-[10px] font-bold">EXPORT_DAT</span>
+</button>
+</div>
+</div>
+<!-- Metric Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-stack-lg">
+<!-- API Health -->
+<div class="border border-outline bg-surface p-4">
+<div class="flex justify-between items-start mb-6">
+<span class="text-on-surface-variant font-mono text-[10px]">L1_API_STATUS</span>
+<div class="w-1.5 h-1.5 bg-accent-teal status-pulse"></div>
+</div>
+<div class="space-y-1">
+<h2 class="text-3xl font-black font-mono">99.98<span class="text-xs text-on-surface-variant">%</span></h2>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Packet success rate (24h)</p>
+</div>
+</div>
+<!-- Database Latency -->
+<div class="border border-outline bg-surface p-4">
+<div class="flex justify-between items-start mb-6">
+<span class="text-on-surface-variant font-mono text-[10px]">IO_LATENCY</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="timer">timer</span>
+</div>
+<div class="space-y-1">
+<h2 class="text-3xl font-black font-mono">14.2<span class="text-xs text-on-surface-variant">ms</span></h2>
+<p class="text-[10px] text-accent-teal font-mono">-2.4% FROM MEAN</p>
+</div>
+</div>
+<!-- Worker Queue -->
+<div class="border border-outline bg-surface p-4">
+<div class="flex justify-between items-start mb-6">
+<span class="text-on-surface-variant font-mono text-[10px]">QUEUE_DEPTH</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="stacks">stacks</span>
+</div>
+<div class="space-y-1">
+<h2 class="text-3xl font-black font-mono">1,204</h2>
+<div class="w-full bg-surface-elevated h-1 mt-2">
+<div class="bg-primary h-full w-3/4"></div>
+</div>
+</div>
+</div>
+<!-- Alert State -->
+<div class="border border-outline bg-surface p-4">
+<div class="flex justify-between items-start mb-6">
+<span class="text-on-surface-variant font-mono text-[10px]">ANOMALY_DET</span>
+<div class="w-1.5 h-1.5 bg-accent-amber"></div>
+</div>
+<div class="space-y-1">
+<h2 class="text-3xl font-black font-mono text-accent-amber">WARN</h2>
+<p class="text-[10px] text-on-surface-variant font-mono uppercase">X_PROVIDER_TIMEOUT</p>
+</div>
+</div>
+</div>
+<!-- Visualization Section -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-gutter">
+<div class="xl:col-span-2 border border-outline bg-surface overflow-hidden flex flex-col h-[400px]">
+<div class="px-4 py-3 border-b border-outline flex justify-between items-center">
+<h3 class="font-mono text-[10px] font-bold uppercase tracking-widest">Network_Throughput_Telemetry</h3>
+<div class="flex gap-4 font-mono text-[10px]">
+<div class="flex items-center gap-1.5 text-primary">● REQ/S</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant">● LATENCY</div>
+</div>
+</div>
+<div class="flex-grow p-6">
+<svg class="w-full h-full opacity-80" preserveaspectratio="none" viewbox="0 0 800 200">
+<path d="M0,150 Q100,140 200,160 T400,155 T600,165 T800,158" fill="none" stroke="#888888" stroke-width="1"></path>
+<path d="M0,100 Q150,60 300,80 T500,40 T800,70" fill="none" stroke="#FFFFFF" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<div class="border border-outline bg-surface overflow-hidden flex flex-col h-[400px]">
+<div class="px-4 py-3 border-b border-outline">
+<h3 class="font-mono text-[10px] font-bold uppercase tracking-widest">Live_Kernel_Logs</h3>
+</div>
+<div class="flex-grow overflow-y-auto p-4 space-y-3 font-mono text-[10px] hide-scrollbar">
+<div class="flex gap-2 text-accent-red">
+<span class="opacity-40">14:22:01</span>
+<span>[ERR] Unauthorized access block: 192.168.1.1</span>
+</div>
+<div class="flex gap-2 text-accent-teal">
+<span class="opacity-40">14:21:44</span>
+<span>[OK] Snapshot exported to S3_E1</span>
+</div>
+<div class="flex gap-2 text-on-surface-variant">
+<span class="opacity-40">14:21:12</span>
+<span>[SYS] GC_Cycle completed (44ms)</span>
+</div>
+<div class="flex gap-2 text-accent-amber">
+<span class="opacity-40">14:20:55</span>
+<span>[WARN] Provider X_API high response time</span>
+</div>
+<div class="flex gap-2 text-on-surface-variant">
+<span class="opacity-40">14:19:10</span>
+<span>[SYS] SSH established by root_admin</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Provider Status -->
+<div class="mt-stack-lg">
+<h3 class="font-mono text-[10px] font-bold uppercase tracking-[0.2em] mb-4 text-on-surface-variant">External_Service_Integrity</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Service -->
+<div class="border border-outline bg-surface-elevated p-4 flex items-center justify-between hover:border-primary transition-all cursor-crosshair">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 border border-outline bg-black flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" data-icon="bolt">bolt</span>
+</div>
+<div>
+<p class="text-[11px] font-bold font-mono tracking-tight">X_PLATFORM_V2</p>
+<p class="text-[9px] text-on-surface-variant uppercase">Core Data stream</p>
+</div>
+</div>
+<div class="text-right">
+<span class="block font-mono text-[10px] text-accent-amber">480ms</span>
+<span class="text-[8px] text-on-surface-variant font-bold uppercase tracking-widest">Degraded</span>
+</div>
+</div>
+<!-- Service -->
+<div class="border border-outline bg-surface-elevated p-4 flex items-center justify-between hover:border-primary transition-all cursor-crosshair">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 border border-outline bg-black flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" data-icon="psychology">psychology</span>
+</div>
+<div>
+<p class="text-[11px] font-bold font-mono tracking-tight">OPENAI_GPT_4</p>
+<p class="text-[9px] text-on-surface-variant uppercase">Model Interface</p>
+</div>
+</div>
+<div class="text-right">
+<span class="block font-mono text-[10px] text-accent-teal">1.2s</span>
+<span class="text-[8px] text-on-surface-variant font-bold uppercase tracking-widest">Operational</span>
+</div>
+</div>
+<!-- Service -->
+<div class="border border-outline bg-surface-elevated p-4 flex items-center justify-between hover:border-primary transition-all cursor-crosshair">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 border border-outline bg-black flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" data-icon="cognition">cognition</span>
+</div>
+<div>
+<p class="text-[11px] font-bold font-mono tracking-tight">CLAUDE_3.5_S</p>
+<p class="text-[9px] text-on-surface-variant uppercase">Reasoning Engine</p>
+</div>
+</div>
+<div class="text-right">
+<span class="block font-mono text-[10px] text-accent-teal">0.9s</span>
+<span class="text-[8px] text-on-surface-variant font-bold uppercase tracking-widest">Operational</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Nav (Mobile) -->
+<nav class="lg:hidden fixed bottom-0 w-full z-50 bg-background border-t border-outline flex justify-around items-center h-14">
+<button class="text-primary flex flex-col items-center gap-1">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="text-[8px] font-mono font-bold uppercase">Monitor</span>
+</button>
+<button class="text-on-surface-variant flex flex-col items-center gap-1">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+<span class="text-[8px] font-mono font-bold uppercase">Terminal</span>
+</button>
+<button class="text-on-surface-variant flex flex-col items-center gap-1">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-[8px] font-mono font-bold uppercase">Config</span>
+</button>
+</nav>
+<!-- FAB -->
+<div class="fixed bottom-6 right-6 z-50">
+<button class="w-12 h-12 bg-primary text-black flex items-center justify-center shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Simple metric jitter
+        setInterval(() => {
+            const el = document.querySelector('h2.text-3xl:first-of-type');
+            if (el) {
+                const val = (99.97 + Math.random() * 0.02).toFixed(2);
+                el.innerHTML = `${val}<span class="text-xs text-on-surface-variant">%</span>`;
+            }
+        }, 4000);
+
+        // Auto-scroll logs
+        const logContainer = document.querySelector('.overflow-y-auto');
+        if(logContainer) {
+            setInterval(() => {
+                logContainer.scrollTop = logContainer.scrollHeight;
+            }, 1000);
+        }
+    });
+</script>
+</body></html>

@@ -1,0 +1,220 @@
+<html class="dark" lang="en"><head></head><body class="h-screen w-full flex flex-col md:flex-row font-sans">```html
+
+
+
+    <meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Farmy OS | Lean Charcoal v2.0</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Geist+Mono:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "background": "#050505",
+                    "surface": "#050505",
+                    "surface-container-lowest": "#000000",
+                    "surface-container-low": "#0D0D0D",
+                    "surface-container": "#121212",
+                    "surface-container-high": "#1A1A1A",
+                    "surface-container-highest": "#222222",
+                    "primary": "#FFFFFF",
+                    "on-primary": "#000000",
+                    "secondary": "#808080",
+                    "on-surface": "#F2F2F2",
+                    "on-surface-variant": "#A1A1A1",
+                    "outline": "#2A2A2A",
+                    "outline-variant": "#1F1F1F",
+                    "accent-teal": "#00F5FF",
+                    "accent-amber": "#FFB800",
+                    "accent-red": "#FF3B30",
+                    "error": "#FF3B30"
+            },
+            "borderRadius": {
+                    "DEFAULT": "2px",
+                    "lg": "4px",
+                    "xl": "8px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "px-4": "4px",
+                    "px-8": "8px",
+                    "px-12": "12px",
+                    "px-16": "16px",
+                    "px-20": "20px",
+                    "px-24": "24px",
+                    "px-32": "32px",
+                    "gutter": "16px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "32px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "sans": ["Geist", "sans-serif"],
+                    "mono": ["Geist Mono", "monospace"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "mono-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0em", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #050505;
+            color: #F2F2F2;
+            font-family: 'Geist', sans-serif;
+            overflow: hidden;
+        }
+        .lean-border {
+            border: 1px solid #1F1F1F;
+        }
+        .ai-pulse-minimal {
+            position: relative;
+        }
+        .ai-pulse-minimal::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            background: linear-gradient(90deg, transparent, #FFFFFF, transparent);
+            background-size: 200% 100%;
+            animation: pulse-border 4s infinite linear;
+            z-index: -1;
+            border-radius: inherit;
+            opacity: 0.15;
+        }
+        @keyframes pulse-border {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .input-blur {
+            backdrop-filter: blur(20px);
+            background: rgba(5, 5, 5, 0.8);
+        }
+    </style>
+<!-- Navigation Drawer (Desktop) -->
+<aside class="hidden md:flex flex-col h-full w-72 bg-surface-container-low border-r border-outline-variant p-px-16 gap-px-24 z-40" id="nav-drawer">
+<div class="flex items-center gap-px-12 px-px-8">
+<div class="w-8 h-8 rounded-sm bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-lg">work</span>
+</div>
+<div>
+<h2 class="text-body-lg font-semibold text-primary">Power User</h2>
+<p class="text-label-md text-on-surface-variant">Farmy Enterprise</p>
+</div>
+</div>
+<nav class="flex flex-col gap-px-4">
+<div class="flex items-center gap-px-12 p-px-12 bg-surface-container-highest text-primary font-medium rounded-lg cursor-pointer transition-all">
+<span class="material-symbols-outlined text-xl">smart_toy</span>
+<span class="text-body-md">AI Workspace</span>
+</div>
+<div class="flex items-center gap-px-12 p-px-12 text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded-lg cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-xl">article</span>
+<span class="text-body-md">Content Hub</span>
+</div>
+<div class="flex items-center gap-px-12 p-px-12 text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded-lg cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-xl">analytics</span>
+<span class="text-body-md">Analytics</span>
+</div>
+</nav>
+<div class="mt-auto pt-px-16 px-px-8 border-t border-outline-variant">
+<div class="flex justify-between items-center text-on-surface-variant mb-px-12">
+<span class="text-label-md uppercase tracking-widest font-bold">Recent</span>
+<span class="material-symbols-outlined text-sm cursor-pointer hover:text-primary">add</span>
+</div>
+<div class="space-y-px-4">
+<div class="p-px-8 text-on-surface-variant hover:text-primary text-body-md cursor-pointer truncate">Q4 Strategy Planning</div>
+<div class="p-px-8 text-on-surface-variant hover:text-primary text-body-md cursor-pointer truncate">Content Calendar Draft</div>
+<div class="p-px-8 text-on-surface-variant hover:text-primary text-body-md cursor-pointer truncate">API Documentation Helper</div>
+</div>
+</div>
+</aside>
+<!-- Top App Bar (Mobile) -->
+<header class="md:hidden flex justify-between items-center w-full px-margin-mobile h-14 z-50 bg-background border-b border-outline-variant">
+<div class="flex items-center gap-px-12">
+<button class="text-primary p-px-8 rounded transition-colors" onclick="toggleSidebar()">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="text-headline-md font-bold tracking-tight text-primary">Farmy OS</h1>
+</div>
+<div class="flex items-center gap-px-16">
+<span class="material-symbols-outlined text-primary hover:text-accent-teal cursor-pointer">notifications</span>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col relative h-[calc(100vh-56px)] md:h-screen overflow-hidden bg-background">
+<!-- Chat Stream -->
+<div class="flex-1 overflow-y-auto px-px-16 md:px-px-32 py-px-32 space-y-px-32 hide-scrollbar pb-40" id="chat-container">
+<!-- Welcome State -->
+<div class="max-w-2xl mx-auto text-center space-y-px-16 py-px-32">
+<div class="w-12 h-12 bg-surface-container-high rounded-full mx-auto flex items-center justify-center border border-outline">
+<span class="material-symbols-outlined text-primary text-2xl">smart_toy</span>
+</div>
+<h2 class="text-headline-xl text-primary tracking-tight">How can I help, Operator?</h2>
+<p class="text-body-lg text-on-surface-variant max-w-sm mx-auto">Analyze data, generate content, or manage your workspace with Farmy AI.</p>
+</div>
+<!-- Message: User -->
+<div class="flex flex-col items-end gap-px-8 max-w-3xl mx-auto w-full">
+<div class="bg-surface-container-high border border-outline-variant px-px-20 py-px-12 rounded-xl max-w-[85%]">
+<p class="text-body-md text-on-surface">Summarize our performance for the last quarter and suggest 3 content pillars for LinkedIn based on the trending topics in tech.</p>
+</div>
+<span class="text-label-md text-on-surface-variant px-px-4">12:45 PM</span>
+</div>
+<!-- Message: AI -->
+<div class="flex flex-col items-start gap-px-12 max-w-3xl mx-auto w-full">
+<div class="flex items-center gap-px-8">
+<div class="w-6 h-6 bg-primary rounded-sm flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-xs">auto_awesome</span>
+</div>
+<span class="text-label-md text-primary font-bold tracking-widest uppercase">Agent</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-px-24 rounded-xl w-full relative ai-pulse-minimal">
+<div class="space-y-px-16 text-body-md text-on-surface leading-relaxed">
+<p>Analysis of <span class="text-accent-teal font-medium">Q3 Performance</span> indicates a <span class="text-accent-teal">22% growth</span> in organic engagement. Your primary growth drivers were deep-dive technical threads and team culture posts.</p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-px-12 py-px-8">
+<div class="p-px-12 border border-outline-variant rounded bg-surface-container-low group hover:border-accent-teal transition-colors">
+<h4 class="text-label-md text-primary mb-px-4 uppercase tracking-tighter">Pillar 1</h4>
+<p class="text-sm text-on-surface-variant group-hover:text-on-surface">Autonomous Workflows</p>
+</div>
+<div class="p-px-12 border border-outline-variant rounded bg-surface-container-low group hover:border-accent-amber transition-colors">
+<h4 class="text-label-md text-primary mb-px-4 uppercase tracking-tighter">Pillar 2</h4>
+<p class="text-sm text-on-surface-variant group-hover:text-on-surface">AI Ethics in SaaS</p>
+</div>
+<div class="p-px-12 border border-outline-variant rounded bg-surface-container-low group hover:border-accent-red transition-colors">
+<h4 class="text-label-md text-primary mb-px-4 uppercase tracking-tighter">Pillar 3</h4>
+<p class="text-sm text-on-surface-variant group-hover:text-on-surface">Edge Computing</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Streaming Indicator (Hidden) -->
+<div class="hidden flex flex-col items-start gap-px-12 max-w-3xl mx-auto w-full" id="typing-indicator">
+<div class="flex items-center gap-px-8">
+<div class="w-6 h-6 bg-surface-container-highest rounded-sm flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-xs">auto_awesome</span>
+</div>
+<span class="text-label-md text-on-surface-variant">Thinking...</span>
+</div>
+<div class="flex gap-px-4 px-px-16">
+<div class="w-1 h-1 bg-primary rounded-full animate-bounce"></div>
+<div class="w-1 h-1 bg-primary rounded-full animate-bounce [animation-delay:0.2s]"></div>
+</div></div></div></main></body></html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FARMY OS | Analytics Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=JetBrains+Mono:wght@100..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "background": "#050505",
+                "surface": "#050505",
+                "surface-container": "#0F0F0F",
+                "surface-container-low": "#0A0A0A",
+                "surface-container-high": "#141414",
+                "surface-container-highest": "#1A1A1A",
+                "primary": "#FFFFFF",
+                "on-primary": "#050505",
+                "secondary": "#A1A1A1",
+                "outline": "#262626",
+                "outline-variant": "#1A1A1A",
+                "on-surface": "#FFFFFF",
+                "on-surface-variant": "#A1A1A1",
+                "accent-teal": "#00F5D4",
+                "accent-amber": "#FFB800",
+                "accent-red": "#FF3B30",
+                "error": "#FF3B30"
+              },
+              "borderRadius": {
+                "DEFAULT": "0px",
+                "lg": "0px",
+                "xl": "0px",
+                "full": "9999px"
+              },
+              "spacing": {
+                "gutter": "16px",
+                "margin-mobile": "16px",
+                "stack-xs": "4px",
+                "stack-sm": "8px",
+                "stack-md": "16px",
+                "stack-lg": "24px",
+                "unit": "4px",
+                "container-max": "1440px",
+                "margin-desktop": "32px"
+              },
+              "fontFamily": {
+                "display": ["Geist", "sans-serif"],
+                "body-md": ["Geist", "sans-serif"],
+                "headline-md": ["Geist", "sans-serif"],
+                "mono": ["JetBrains Mono", "monospace"],
+                "label-sm": ["Geist", "sans-serif"],
+                "body-lg": ["Geist", "sans-serif"],
+                "headline-lg": ["Geist", "sans-serif"]
+              },
+              "fontSize": {
+                "display": ["48px", { "lineHeight": "1", "letterSpacing": "-0.04em", "fontWeight": "600" }],
+                "headline-lg": ["32px", { "lineHeight": "1.1", "letterSpacing": "-0.03em", "fontWeight": "600" }],
+                "headline-md": ["20px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+                "label-sm": ["11px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            min-height: 100dvh;
+            background-color: #050505;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .chart-grid {
+            background-size: 20px 20px;
+            background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 20;
+            font-size: 20px;
+        }
+
+        .performance-mask {
+            mask-image: linear-gradient(to top, transparent, black 20%);
+        }
+
+        @keyframes pulse-subtle {
+            0%, 100% { opacity: 1; filter: drop-shadow(0 0 2px rgba(255,255,255,0.5)); }
+            50% { opacity: 0.5; filter: drop-shadow(0 0 0px rgba(255,255,255,0)); }
+        }
+        .ai-pulse { animation: pulse-subtle 4s ease-in-out infinite; }
+
+        ::-webkit-scrollbar { width: 2px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #262626; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full bg-background border-b border-outline flex justify-between items-center h-14 px-margin-mobile md:px-margin-desktop z-50">
+<div class="flex items-center gap-stack-sm">
+<span class="material-symbols-outlined text-primary">data_object</span>
+<h1 class="font-display text-headline-md font-bold tracking-tighter">FARMY</h1>
+</div>
+<div class="hidden md:flex items-center gap-stack-lg">
+<nav class="flex gap-1">
+<a class="font-label-sm text-on-surface-variant hover:text-primary transition-colors px-3 py-1" href="#">DASHBOARD</a>
+<a class="font-label-sm text-primary border-b border-primary px-3 py-1" href="#">ANALYTICS</a>
+<a class="font-label-sm text-on-surface-variant hover:text-primary transition-colors px-3 py-1" href="#">INBOX</a>
+</nav>
+<div class="h-4 w-[1px] bg-outline"></div>
+<div class="flex items-center gap-stack-sm cursor-pointer group">
+<div class="w-7 h-7 rounded-full border border-outline overflow-hidden grayscale">
+<img alt="Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiWh5qDp2n27ilt1Pq5Q6lCm1bmsRS8TNhLFMSR3F8P4KhHOHVMZlNJgGzS1Uws58jcqNiXZyYYDWdzop437fHZVX-roZwYan2xjUuBd85akHNyoqCtJXIlYLRgshqVz60Wkzsra0HCpB8kjNpczuq0HHumnoz3akkLIgvSMax4PRPK9IWJ3Tbk4N__aheNk1mM7OZzv2fT1dM8mK81EhUHrPSq1rCrkaVgQ_t2pl8K8Xg7y9grK81jzpKjHpH2PZHDOm-esIeH4E"/>
+</div>
+</div>
+</div>
+<button class="md:hidden material-symbols-outlined">menu_open</button>
+</header>
+<main class="pt-20 pb-24 md:pb-8 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Header Section -->
+<section class="mb-stack-lg flex flex-col md:flex-row md:items-end justify-between gap-stack-md">
+<div>
+<p class="font-mono text-[10px] uppercase tracking-[0.2em] text-on-surface-variant mb-1">System Node / Analytics</p>
+<h2 class="font-display text-headline-lg font-bold">Analytics Center</h2>
+</div>
+<div class="flex gap-stack-xs">
+<button class="bg-surface-container border border-outline text-on-surface px-4 py-2 flex items-center gap-2 hover:bg-surface-container-high transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span class="font-label-sm">PERIOD: 30D</span>
+</button>
+<button class="bg-primary text-on-primary px-4 py-2 font-bold hover:bg-on-surface-variant transition-all active:scale-[0.98]">
+<span class="font-label-sm">EXPORT RAW</span>
+</button>
+</div>
+</section>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Key Metrics -->
+<div class="md:col-span-3 border border-outline p-stack-md flex flex-col justify-between bg-surface-container-low hover:border-on-surface-variant transition-colors group">
+<div class="flex justify-between items-start">
+<span class="font-mono text-[10px] uppercase text-on-surface-variant">Reach.Total</span>
+<span class="text-accent-teal font-mono text-[10px] flex items-center">+12.4% <span class="material-symbols-outlined text-[12px] ml-1">north_east</span></span>
+</div>
+<div class="mt-4">
+<h3 class="font-display text-display leading-none group-hover:text-primary transition-colors">1.2M</h3>
+<p class="text-on-surface-variant text-[11px] mt-2 uppercase tracking-wider">Active instances detected</p>
+</div>
+<div class="mt-6 h-10 w-full performance-mask">
+<svg class="w-full h-full" viewbox="0 0 100 40">
+<path class="text-accent-teal" d="M0 35 Q 10 32, 20 38 T 40 30 T 60 35 T 80 20 T 100 25" fill="none" stroke="currentColor" stroke-width="1"></path>
+</svg>
+</div>
+</div>
+<div class="md:col-span-3 border border-outline p-stack-md flex flex-col justify-between bg-surface-container-low">
+<div class="flex justify-between items-start">
+<span class="font-mono text-[10px] uppercase text-on-surface-variant">Engagement.Rate</span>
+<span class="text-accent-teal font-mono text-[10px] flex items-center">+0.8% <span class="material-symbols-outlined text-[12px] ml-1">north_east</span></span>
+</div>
+<div class="mt-4">
+<h3 class="font-display text-display leading-none">3.2%</h3>
+<p class="text-on-surface-variant text-[11px] mt-2 uppercase tracking-wider">Interaction probability</p>
+</div>
+<div class="mt-6 h-10 w-full performance-mask">
+<svg class="w-full h-full" viewbox="0 0 100 40">
+<path class="text-accent-teal" d="M0 30 Q 20 20, 40 35 T 70 15 T 100 5" fill="none" stroke="currentColor" stroke-width="1"></path>
+</svg>
+</div>
+</div>
+<div class="md:col-span-3 border border-outline p-stack-md flex flex-col justify-between bg-surface-container-low">
+<div class="flex justify-between items-start">
+<span class="font-mono text-[10px] uppercase text-on-surface-variant">Community.Size</span>
+<span class="text-accent-teal font-mono text-[10px] flex items-center">+5.2k <span class="material-symbols-outlined text-[12px] ml-1">add</span></span>
+</div>
+<div class="mt-4">
+<h3 class="font-display text-display leading-none">842k</h3>
+<p class="text-on-surface-variant text-[11px] mt-2 uppercase tracking-wider">Total cluster nodes</p>
+</div>
+<div class="mt-6 h-10 w-full">
+<div class="flex items-end gap-[1px] h-full">
+<div class="bg-outline w-full h-[40%]"></div>
+<div class="bg-outline w-full h-[60%]"></div>
+<div class="bg-outline w-full h-[55%]"></div>
+<div class="bg-outline w-full h-[80%]"></div>
+<div class="bg-primary w-full h-[95%]"></div>
+</div>
+</div>
+</div>
+<div class="md:col-span-3 border border-outline p-stack-md flex flex-col justify-between bg-surface-container-low">
+<div class="flex justify-between items-start">
+<span class="font-mono text-[10px] uppercase text-on-surface-variant">Conversions.KPI</span>
+<span class="text-accent-red font-mono text-[10px] flex items-center">-1.2% <span class="material-symbols-outlined text-[12px] ml-1">trending_flat</span></span>
+</div>
+<div class="mt-4">
+<h3 class="font-display text-display leading-none">14.8k</h3>
+<p class="text-on-surface-variant text-[11px] mt-2 uppercase tracking-wider">Attribution clicks</p>
+</div>
+<div class="mt-6">
+<div class="flex items-center justify-between font-mono text-[9px] mb-1">
+<span class="text-primary">QUOTA: 15.0k</span>
+<span class="text-on-surface-variant">94%</span>
+</div>
+<div class="w-full bg-outline h-[1px]">
+<div class="bg-primary h-full w-[94%]"></div>
+</div>
+</div>
+</div>
+<!-- Audience Growth Chart -->
+<div class="md:col-span-8 border border-outline p-stack-md bg-surface-container-low relative overflow-hidden group">
+<div class="flex justify-between items-start mb-8">
+<div>
+<h4 class="font-display text-headline-md uppercase tracking-tighter">Audience Dynamics</h4>
+<p class="font-mono text-[10px] text-on-surface-variant mt-1 uppercase">Trajectory mapping / Global channels</p>
+</div>
+<div class="flex gap-4 font-mono text-[9px] text-on-surface-variant">
+<div class="flex items-center gap-1"><span class="w-1.5 h-1.5 bg-primary"></span> ACTIVE</div>
+<div class="flex items-center gap-1"><span class="w-1.5 h-1.5 border border-outline"></span> PROJECTION</div>
+</div>
+</div>
+<div class="h-64 w-full chart-grid relative">
+<svg class="w-full h-full overflow-visible" viewbox="0 0 800 240">
+<path class="text-primary" d="M0 200 L 100 180 L 200 190 L 300 150 L 400 140 L 500 100 L 600 110 L 700 60 L 800 40" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+<path d="M0 200 L 100 180 L 200 190 L 300 150 L 400 140 L 500 100 L 600 110 L 700 60 L 800 40 V 240 H 0 Z" fill="url(#grad)" fill-opacity="0.05"></path>
+<defs>
+<lineargradient id="grad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#FFF"></stop>
+<stop offset="100%" stop-color="transparent"></stop>
+</lineargradient>
+</defs>
+<circle class="fill-primary" cx="500" cy="100" r="3"></circle>
+</svg>
+<div class="absolute top-4 left-1/2 -translate-x-1/2 bg-background border border-outline p-4 opacity-0 group-hover:opacity-100 transition-all duration-300">
+<p class="font-mono text-[9px] text-on-surface-variant uppercase mb-1">STAMP_W34</p>
+<p class="font-display text-headline-md text-accent-teal">+12,482 <span class="text-[10px] text-on-surface font-mono">NODES</span></p>
+</div>
+</div>
+<div class="flex justify-between mt-6 font-mono text-[10px] text-on-surface-variant border-t border-outline pt-4">
+<span>JAN</span><span>FEB</span><span>MAR</span><span>APR</span><span>MAY</span><span>JUN</span><span>JUL</span><span>AUG</span>
+</div>
+</div>
+<!-- AI Insights Panel -->
+<div class="md:col-span-4 border border-outline p-stack-md bg-surface-container-low relative flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h4 class="font-display text-headline-md uppercase tracking-tighter">AI Growth Eng</h4>
+<span class="material-symbols-outlined text-accent-amber ai-pulse">bolt</span>
+</div>
+<div class="space-y-stack-md flex-grow">
+<div class="p-3 border-l-2 border-primary bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex justify-between items-center mb-2 font-mono text-[9px]">
+<span class="text-primary tracking-widest">STRATEGY_ALPHA</span>
+<span class="text-accent-teal">98% CONF</span>
+</div>
+<p class="text-[11px] leading-relaxed text-on-surface-variant">Execute short-form technical deployment. Signal detected: 4.2x viral coefficient on dev-centric nodes.</p>
+</div>
+<div class="p-3 border-l-2 border-outline bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex justify-between items-center mb-2 font-mono text-[9px]">
+<span class="text-on-surface-variant tracking-widest">TREND_DETECTOR</span>
+<span class="bg-primary text-on-primary px-1">NEW</span>
+</div>
+<p class="text-[11px] leading-relaxed text-on-surface-variant">"Minimalist Architecture" peaking in tier-1 sectors. Cascade Farmy OS design tokens.</p>
+</div>
+</div>
+<button class="w-full mt-6 py-2 border border-outline font-label-sm hover:border-on-surface transition-colors tracking-widest">
+                FETCH_LOGS
+            </button>
+</div>
+<!-- Platform Comparison -->
+<div class="md:col-span-12 border border-outline bg-surface-container-low">
+<div class="p-stack-md border-b border-outline flex justify-between items-center">
+<h4 class="font-display text-headline-md uppercase tracking-tighter">Cluster Distribution</h4>
+<div class="flex gap-1">
+<div class="w-2 h-2 bg-primary"></div>
+<div class="w-2 h-2 bg-outline"></div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left font-mono text-[10px] border-collapse">
+<thead>
+<tr class="text-on-surface-variant border-b border-outline">
+<th class="p-4 font-normal tracking-widest uppercase">SOURCE_ID</th>
+<th class="p-4 font-normal text-right tracking-widest uppercase">NODES</th>
+<th class="p-4 font-normal text-right tracking-widest uppercase">DELTA</th>
+<th class="p-4 font-normal text-right tracking-widest uppercase">ENG%</th>
+<th class="p-4 font-normal text-right tracking-widest uppercase">CONV%</th>
+<th class="p-4 font-normal text-center tracking-widest uppercase">VELOCITY</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container transition-colors group cursor-default">
+<td class="p-4 flex items-center gap-3">
+<span class="material-symbols-outlined text-[16px]">alternate_email</span>
+<span class="group-hover:text-primary transition-colors uppercase">X_TWITTER</span>
+</td>
+<td class="p-4 text-right">421.5k</td>
+<td class="p-4 text-right text-accent-teal">+4.2%</td>
+<td class="p-4 text-right">2.8%</td>
+<td class="p-4 text-right">1.2%</td>
+<td class="p-4 text-center">
+<div class="flex justify-center gap-1">
+<div class="w-1 h-2 bg-primary"></div>
+<div class="w-1 h-2 bg-primary"></div>
+<div class="w-1 h-2 bg-outline"></div>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors group cursor-default">
+<td class="p-4 flex items-center gap-3">
+<span class="material-symbols-outlined text-[16px]">photo_camera</span>
+<span class="group-hover:text-primary transition-colors uppercase">INSTAGRAM</span>
+</td>
+<td class="p-4 text-right">284.1k</td>
+<td class="p-4 text-right text-accent-teal">+8.1%</td>
+<td class="p-4 text-right">5.4%</td>
+<td class="p-4 text-right">0.8%</td>
+<td class="p-4 text-center">
+<div class="flex justify-center gap-1">
+<div class="w-1 h-2 bg-primary"></div>
+<div class="w-1 h-2 bg-primary"></div>
+<div class="w-1 h-2 bg-primary"></div>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors group cursor-default">
+<td class="p-4 flex items-center gap-3">
+<span class="material-symbols-outlined text-[16px]">work</span>
+<span class="group-hover:text-primary transition-colors uppercase">LINKEDIN</span>
+</td>
+<td class="p-4 text-right">136.4k</td>
+<td class="p-4 text-right text-accent-teal">+2.5%</td>
+<td class="p-4 text-right">1.4%</td>
+<td class="p-4 text-right">3.2%</td>
+<td class="p-4 text-center">
+<div class="flex justify-center gap-1">
+<div class="w-1 h-2 bg-primary"></div>
+<div class="w-1 h-2 bg-outline"></div>
+<div class="w-1 h-2 bg-outline"></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Trending Content Cards -->
+<div class="md:col-span-12 grid grid-cols-1 md:grid-cols-4 gap-gutter mt-4">
+<div class="md:col-span-1 border border-outline bg-surface-container-low p-stack-xs flex flex-col gap-2 group">
+<div class="aspect-video w-full overflow-hidden grayscale hover:grayscale-0 transition-all duration-500 relative bg-surface-container-highest">
+<img alt="Post 1042" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8e9q6u07LJ42QXh6-MkN6TurU_bZh2auxaxU2fD_Ttkf35nDv-x4W-ZLocgGHO2WZecq2QHugH85MZTIZXjA4Xko-fu46ktXa2MIH2nMkNZgujtgeUuZCkXGOzyfvH-pD8ZQjCE0Bmc9J_f20j8By4u4LhEYJgw0dnsb1R-SMF15cGdsQsCOy8blVp19vLy9EoPNHbtutoIn7DqNg_z3kCcQ0tApfdAZbsHIYy6OhmWSCJmqJYhDvaaaE4pN2xKK5CHlwVozrxoY"/>
+<div class="absolute bottom-0 right-0 bg-background px-2 py-1 font-mono text-[8px] border-l border-t border-outline">DATA_ID: 1042</div>
+</div>
+<div class="px-2 pb-2">
+<h5 class="font-display font-bold text-[12px] uppercase tracking-tight truncate group-hover:text-primary">The Monolithic Shift</h5>
+<p class="font-mono text-[9px] text-on-surface-variant mt-1">REACH: 142k | ENG: 12%</p>
+</div>
+</div>
+<div class="md:col-span-1 border border-outline bg-surface-container-low p-stack-xs flex flex-col gap-2 group">
+<div class="aspect-video w-full overflow-hidden grayscale hover:grayscale-0 transition-all duration-500 relative bg-surface-container-highest">
+<img alt="Post 1039" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUcII1oodbEU32xPf67mB8k8HjwzVSsonBU9i-jxyCky4Qq0TJkc_EduW_Vq9gMK04U74V8uWAyWFn9IIN9kK_1DMxqZPJErE3q1vf1B13E8P9CJTlQuyOOlKN9fdM0-qQnvu6-1wm1U8j8fi7usC-As4XwfJKm17EyJPkDDO-3WAL7mqqv9lx8X3oPe41L4AFbSHGZFSUSweXApYACSbhwGUNrj6Jsa86OanvGW51Rjy31IEeJ_ZSv11PYxzBkFPdsiH6SuHRMJw"/>
+<div class="absolute bottom-0 right-0 bg-background px-2 py-1 font-mono text-[8px] border-l border-t border-outline">DATA_ID: 1039</div>
+</div>
+<div class="px-2 pb-2">
+<h5 class="font-display font-bold text-[12px] uppercase tracking-tight truncate group-hover:text-primary">Engineering Speed</h5>
+<p class="font-mono text-[9px] text-on-surface-variant mt-1">REACH: 89k | ENG: 8.4%</p>
+</div>
+</div>
+<div class="md:col-span-1 border border-outline bg-surface-container-low p-stack-xs flex flex-col gap-2 group">
+<div class="aspect-video w-full overflow-hidden grayscale hover:grayscale-0 transition-all duration-500 relative bg-surface-container-highest">
+<img alt="Post 1031" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbgkgyPjrXPe6UYZaJDaeG9S5RfPpHdmhuGDtnx7TH03SIzfczeT4slPunNW_CCdX_ZaJWHj5Kg0WyZZkem-zKVuu_W1ivtVN6NLgWW8CYE5VEi5gWVVm8vVLJqzW8rOj7DZVlKfqzoAzVcr4SOfG6YOQM1-ALaMdgoftQxtorRL_5jVsQOb7LsSteZ2otX-mWb1EqRqhEA2GvMfJ2dAIahi0OdTUr0pp9J4uEYOmEWgBDaAYpuAf17mFQUYaL-cvTp6cJ33RGJeA"/>
+<div class="absolute bottom-0 right-0 bg-background px-2 py-1 font-mono text-[8px] border-l border-t border-outline">DATA_ID: 1031</div>
+</div>
+<div class="px-2 pb-2">
+<h5 class="font-display font-bold text-[12px] uppercase tracking-tight truncate group-hover:text-primary">Design Systems Scale</h5>
+<p class="font-mono text-[9px] text-on-surface-variant mt-1">REACH: 210k | ENG: 4.1%</p>
+</div>
+</div>
+<div class="md:col-span-1 border border-outline bg-surface-container-low p-stack-xs flex flex-col gap-2 group">
+<div class="aspect-video w-full overflow-hidden grayscale hover:grayscale-0 transition-all duration-500 relative bg-surface-container-highest">
+<img alt="Post 1024" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMktfy_TjlMl6d2OpWc_Vkgfuei25lSbVJgdaAda29-UE9H5xl94YbetpI3Vxs46nt2mTA_fLeIod2vREmLfyLgN0Un7p3-lEwe0oFXJjT1bHCQJph-RUgw1U3njDc827un9HiGDsXb4wSco9QKWFJIiYa1p4d3tCnTuIDyjXkJIfvnqavhOhQdZhAsXq1rkQW5pRQv64oY37o6LHM5Fo61VuIlZ7vEhPUUiK_e3XZ7lKxrR0cK8Z4LsFh1Y8ZkQA74PRgEwEcF6U"/>
+<div class="absolute bottom-0 right-0 bg-background px-2 py-1 font-mono text-[8px] border-l border-t border-outline">DATA_ID: 1024</div>
+</div>
+<div class="px-2 pb-2">
+<h5 class="font-display font-bold text-[12px] uppercase tracking-tight truncate group-hover:text-primary">Workflow Auto</h5>
+<p class="font-mono text-[9px] text-on-surface-variant mt-1">REACH: 54k | ENG: 14.2%</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 bg-background border-t border-outline md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary" href="#">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+<span class="font-label-sm mt-1 uppercase text-[8px] tracking-tighter">DASH</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary" href="#">
+<span class="material-symbols-outlined text-[20px]">edit_note</span>
+<span class="font-label-sm mt-1 uppercase text-[8px] tracking-tighter">CONT</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary" href="#">
+<span class="material-symbols-outlined text-[20px]">query_stats</span>
+<span class="font-label-sm mt-1 uppercase text-[8px] tracking-tighter border-b border-primary">ANLY</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary" href="#">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+<span class="font-label-sm mt-1 uppercase text-[8px] tracking-tighter">BOX</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary" href="#">
+<span class="material-symbols-outlined text-[20px]">hub</span>
+<span class="font-label-sm mt-1 uppercase text-[8px] tracking-tighter">NODE</span>
+</a>
+</nav>
+<script>
+    // System integrity monitoring simulation
+    setInterval(() => {
+        const pings = document.querySelectorAll('.text-accent-teal, .text-accent-red');
+        pings.forEach(p => {
+            if(Math.random() > 0.95) {
+                p.classList.add('opacity-30');
+                setTimeout(() => p.classList.remove('opacity-30'), 50);
+            }
+        });
+    }, 2000);
+</script>
+</body></html>

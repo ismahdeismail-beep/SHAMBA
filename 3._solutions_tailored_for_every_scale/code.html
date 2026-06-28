@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Farmy | Lean Charcoal v2.0</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#050505",
+                    "on-surface": "#FFFFFF",
+                    "surface-container": "#0E0E0E",
+                    "surface-container-high": "#1A1A1A",
+                    "surface-container-highest": "#222222",
+                    "primary": "#FFFFFF",
+                    "on-primary": "#050505",
+                    "outline": "#2A2A2A",
+                    "outline-variant": "#1A1A1A",
+                    "secondary": "#A1A1A1",
+                    "accent-teal": "#00F5FF",
+                    "accent-amber": "#FFB800",
+                    "accent-red": "#FF3B30",
+                    "background": "#050505"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0px",
+                    "lg": "2px",
+                    "xl": "4px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "0.5": "2px",
+                    "1": "4px",
+                    "2": "8px",
+                    "3": "12px",
+                    "4": "16px",
+                    "5": "20px",
+                    "6": "24px",
+                    "8": "32px",
+                    "10": "40px",
+                    "12": "48px",
+                    "16": "64px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "48px",
+                    "container-max": "1200px"
+            },
+            "fontFamily": {
+                    "sans": ["Geist", "sans-serif"],
+                    "mono": ["JetBrains Mono", "monospace"]
+            },
+            "fontSize": {
+                    "display-lg": ["56px", {"lineHeight": "1", "letterSpacing": "-0.05em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.1", "letterSpacing": "-0.03em", "fontWeight": "600"}],
+                    "body-md": ["15px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "label-sm": ["11px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #050505;
+            color: #FFFFFF;
+            font-family: 'Geist', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .lean-card {
+            background: #0E0E0E;
+            border: 1px solid #1A1A1A;
+            transition: border-color 0.2s ease;
+        }
+        .lean-card:hover {
+            border-color: #444444;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+            font-size: 20px;
+        }
+        .mono-label {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        }
+        ::selection {
+            background-color: #FFFFFF;
+            color: #050505;
+        }
+    </style>
+</head>
+<body class="dark bg-background text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-outline-variant">
+<nav class="flex justify-between items-center px-4 md:px-margin-desktop h-16 max-w-container-max mx-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">data_object</span>
+<span class="text-xl font-bold tracking-tighter uppercase">Farmy</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-label-sm uppercase hover:text-accent-teal transition-colors" href="#">Solutions</a>
+<a class="text-label-sm uppercase opacity-60 hover:opacity-100 transition-opacity" href="#">Features</a>
+<a class="text-label-sm uppercase opacity-60 hover:opacity-100 transition-opacity" href="#">Architecture</a>
+<a class="text-label-sm uppercase opacity-60 hover:opacity-100 transition-opacity" href="#">Pricing</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-primary text-on-primary px-4 py-2 text-label-sm uppercase tracking-widest hover:bg-accent-teal hover:text-black transition-all">
+                Access Node
+            </button>
+<button class="md:hidden material-symbols-outlined" onclick="toggleDrawer()">menu</button>
+</div>
+</nav>
+</header>
+<main class="pt-32 pb-24 px-4 md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Hero Section -->
+<section class="mb-20">
+<div class="max-w-4xl">
+<div class="inline-flex items-center gap-2 px-3 py-1 border border-outline mb-6">
+<span class="w-1.5 h-1.5 rounded-full bg-accent-teal animate-pulse"></span>
+<span class="text-label-sm uppercase text-secondary">System Status: Active</span>
+</div>
+<h1 class="text-display-lg mb-6">High-Performance <br/><span class="text-secondary">Ecosystems for Teams.</span></h1>
+<p class="text-body-md text-secondary max-w-xl mb-10 leading-relaxed">
+                Farmy delivers a strict, monochromatic architecture designed for high-velocity operations. Zero friction. Maximum throughput. Deploy your vertical ecosystem in seconds.
+            </p>
+</div>
+</section>
+<!-- Solutions Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-1">
+<!-- Large Feature -->
+<div class="md:col-span-8 group relative overflow-hidden lean-card p-8 flex flex-col justify-end min-h-[500px]">
+<div class="absolute inset-0 z-0 grayscale opacity-20 transition-all duration-700 group-hover:opacity-40 group-hover:scale-105">
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/40 to-transparent z-10"></div>
+<div class="w-full h-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDEyIp-TNWq6q69AzhbaJj4nbor92D9kMLeAx2KsOCJ1XJ8fSTuhFMptGlm-6KCD88yuXraGYMKlJEr4wd02cByK89qC6yzKq6CoTvd2moCSRkZUmWadSmWIu6igYvg1qlaNgRfhl6aLQqExp7ZyvwAe0XVrE_Hyw77uMBG7Uw40V7kHhZLiQpNWJ8RCnpg_Aone379s-IbZW5FfgEdFYwIkhG4dYzp8I7QdhKvJwF-5EW1ncEi0pRGfPSQuEZt9hLzoWGhdz69Eq4')"></div>
+</div>
+<div class="relative z-20">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-accent-teal">terminal</span>
+<span class="text-label-sm mono-label tracking-widest uppercase opacity-60">Module 01 // Scale</span>
+</div>
+<h2 class="text-headline-lg mb-4">Marketing Infrastructure</h2>
+<p class="text-body-md text-secondary mb-8 max-w-md">
+                    Centralize multi-channel operations through a single AI-optimized node. Built for 10x output without additional overhead.
+                </p>
+<a class="inline-flex items-center gap-2 text-label-sm uppercase group/link border-b border-primary/20 pb-1" href="#">
+                    Initialize Deployment
+                    <span class="material-symbols-outlined text-sm group-hover/link:translate-x-1 transition-transform">east</span>
+</a>
+</div>
+</div>
+<!-- Vertical Feature -->
+<div class="md:col-span-4 lean-card p-8 flex flex-col justify-between">
+<div>
+<div class="w-10 h-10 border border-outline flex items-center justify-center mb-10 text-accent-amber">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<span class="text-label-sm mono-label uppercase opacity-40 block mb-2">Module 02 // Content</span>
+<h2 class="text-headline-lg mb-4">Creator Nodes</h2>
+<p class="text-body-md text-secondary">
+                    Repurpose long-form assets into high-performance snippets. Multi-platform distribution via unified API.
+                </p>
+</div>
+<div class="mt-12 space-y-4">
+<div class="h-px bg-outline w-full"></div>
+<button class="w-full bg-surface-container-high border border-outline text-primary py-3 text-label-sm uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-all">
+                    Request Beta Access
+                </button>
+</div>
+</div>
+<!-- Horizontal Feature -->
+<div class="md:col-span-5 lean-card p-8 group">
+<div class="flex justify-between items-start mb-16">
+<div class="w-10 h-10 border border-outline flex items-center justify-center text-accent-red">
+<span class="material-symbols-outlined">layers</span>
+</div>
+<span class="text-label-sm mono-label uppercase opacity-40">Node 03 / SMB</span>
+</div>
+<h2 class="text-headline-lg mb-4">Local Logistics</h2>
+<p class="text-body-md text-secondary mb-10">
+                Automate inventory and SEO routing with zero latency. Competitive advantage for distributed local operations.
+            </p>
+<div class="w-full bg-surface-container-highest h-1">
+<div class="bg-accent-red h-full w-1/3 group-hover:w-2/3 transition-all duration-1000"></div>
+</div>
+</div>
+<!-- Large Detail Feature -->
+<div class="md:col-span-7 lean-card p-8 flex flex-col justify-between">
+<div>
+<span class="text-label-sm mono-label uppercase opacity-40 block mb-2">Core Architecture</span>
+<h2 class="text-headline-lg mb-6">Enterprise Protocol</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="p-4 border border-outline bg-surface-container/50">
+<span class="material-symbols-outlined text-primary mb-2">security</span>
+<p class="text-label-sm uppercase mb-1">Vault Security</p>
+<p class="text-[12px] text-secondary">End-to-end encryption protocols.</p>
+</div>
+<div class="p-4 border border-outline bg-surface-container/50">
+<span class="material-symbols-outlined text-primary mb-2">monitoring</span>
+<p class="text-label-sm uppercase mb-1">Live Telemetry</p>
+<p class="text-[12px] text-secondary">Real-time performance analytics.</p>
+</div>
+</div>
+</div>
+<p class="text-body-md text-secondary mt-10">
+                Custom LLM instances integrated directly into your private VPC. SOC2 compliant and air-gapped options available.
+            </p>
+</div>
+</div>
+<!-- CTA Section -->
+<section class="mt-32 pt-20 border-t border-outline flex flex-col items-center text-center">
+<h2 class="text-display-lg mb-6">Protocol Request?</h2>
+<p class="text-body-md text-secondary mb-10 max-w-2xl">
+            Our architecture is fully modular. If your deployment requires specific configurations, our systems engineers are available for direct consultation.
+        </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-primary text-on-primary px-10 py-3 text-label-sm uppercase tracking-widest hover:bg-accent-teal hover:text-black transition-all">
+                Contact Engineering
+            </button>
+<button class="border border-outline text-primary px-10 py-3 text-label-sm uppercase tracking-widest hover:bg-surface-container-high transition-all">
+                View Schema
+            </button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface border-t border-outline-variant md:hidden">
+<div class="grid grid-cols-4 h-16">
+<button class="flex flex-col items-center justify-center text-primary">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] uppercase mt-1">Nodes</span>
+</button>
+<button class="flex flex-col items-center justify-center opacity-40">
+<span class="material-symbols-outlined">hub</span>
+<span class="text-[10px] uppercase mt-1">Config</span>
+</button>
+<button class="flex flex-col items-center justify-center opacity-40">
+<span class="material-symbols-outlined">database</span>
+<span class="text-[10px] uppercase mt-1">Data</span>
+</button>
+<button class="flex flex-col items-center justify-center opacity-40">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] uppercase mt-1">System</span>
+</button>
+</div>
+</nav>
+<!-- NavigationDrawer (Mobile Only Overlay) -->
+<div class="fixed inset-0 z-[60] bg-surface/95 backdrop-blur-xl translate-x-full transition-transform duration-300 ease-in-out md:hidden" id="drawer">
+<div class="p-6 flex flex-col h-full">
+<div class="flex justify-between items-center mb-16">
+<span class="text-xl font-bold tracking-tighter uppercase">Menu</span>
+<button class="material-symbols-outlined" onclick="toggleDrawer()">close</button>
+</div>
+<nav class="flex flex-col gap-10">
+<a class="text-2xl font-semibold uppercase tracking-tighter hover:text-accent-teal" href="#">Solutions</a>
+<a class="text-2xl font-semibold uppercase tracking-tighter hover:text-accent-teal" href="#">Features</a>
+<a class="text-2xl font-semibold uppercase tracking-tighter hover:text-accent-teal" href="#">Architecture</a>
+<a class="text-2xl font-semibold uppercase tracking-tighter hover:text-accent-teal" href="#">Pricing</a>
+</nav>
+<div class="mt-auto pt-10 border-t border-outline">
+<button class="w-full bg-primary text-on-primary py-4 text-label-sm uppercase tracking-widest">Access Node</button>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="w-full bg-surface-container border-t border-outline-variant pb-24 md:pb-0">
+<div class="w-full py-20 px-4 md:px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-12 max-w-container-max mx-auto">
+<div>
+<div class="flex items-center gap-2 mb-8">
+<span class="material-symbols-outlined text-primary">data_object</span>
+<span class="text-lg font-bold tracking-tighter uppercase">Farmy</span>
+</div>
+<p class="text-label-sm uppercase leading-relaxed text-secondary opacity-60">The high-velocity operating protocol for decentralized creative enterprise.</p>
+</div>
+<div>
+<h3 class="text-label-sm uppercase tracking-widest mb-8 text-primary">Core Modules</h3>
+<ul class="flex flex-col gap-4 text-label-sm uppercase text-secondary">
+<li class="hover:text-accent-teal transition-colors cursor-pointer">Automation Engine</li>
+<li class="hover:text-accent-teal transition-colors cursor-pointer">Client Nodes</li>
+<li class="hover:text-accent-teal transition-colors cursor-pointer text-primary">Solutions Hub</li>
+<li class="hover:text-accent-teal transition-colors cursor-pointer">Protocol Docs</li>
+</ul>
+</div>
+<div>
+<h3 class="text-label-sm uppercase tracking-widest mb-8 text-primary">Organization</h3>
+<ul class="flex flex-col gap-4 text-label-sm uppercase text-secondary">
+<li class="hover:text-accent-teal transition-colors cursor-pointer">About</li>
+<li class="hover:text-accent-teal transition-colors cursor-pointer">Telemetry</li>
+<li class="hover:text-accent-teal transition-colors cursor-pointer">Careers</li>
+<li class="hover:text-accent-teal transition-colors cursor-pointer">Contact</li>
+</ul>
+</div>
+<div>
+<h3 class="text-label-sm uppercase tracking-widest mb-8 text-primary">Compliance</h3>
+<ul class="flex flex-col gap-4 text-label-sm uppercase text-secondary">
+<li class="hover:text-accent-teal transition-colors cursor-pointer">Privacy</li>
+<li class="hover:text-accent-teal transition-colors cursor-pointer">Terms</li>
+<li class="hover:text-accent-teal transition-colors cursor-pointer">Security</li>
+</ul>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-4 md:px-margin-desktop py-8 border-t border-outline flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-[10px] uppercase mono-label text-secondary opacity-40">© 2024 Farmy v2.0. All systems operational.</p>
+<div class="flex gap-6">
+<span class="text-[10px] uppercase mono-label text-accent-teal">Encrypted Connection</span>
+<span class="text-[10px] uppercase mono-label text-secondary opacity-40">Build 882.12</span>
+</div>
+</div>
+</footer>
+<script>
+    function toggleDrawer() {
+        const drawer = document.getElementById('drawer');
+        drawer.classList.toggle('translate-x-full');
+    }
+</script>
+</body></html>

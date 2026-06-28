@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Farmy | Onboarding - Personalization</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+        @font-face {
+            font-family: 'Geist';
+            src: url('https://cdn.jsdelivr.net/npm/geist@1.0.3/dist/fonts/geist-sans/Geist-Regular.woff2') format('woff2');
+            font-weight: 400;
+        }
+        @font-face {
+            font-family: 'Geist';
+            src: url('https://cdn.jsdelivr.net/npm/geist@1.0.3/dist/fonts/geist-sans/Geist-Medium.woff2') format('woff2');
+            font-weight: 500;
+        }
+        @font-face {
+            font-family: 'Geist';
+            src: url('https://cdn.jsdelivr.net/npm/geist@1.0.3/dist/fonts/geist-sans/Geist-SemiBold.woff2') format('woff2');
+            font-weight: 600;
+        }
+        @font-face {
+            font-family: 'Geist';
+            src: url('https://cdn.jsdelivr.net/npm/geist@1.0.3/dist/fonts/geist-sans/Geist-Bold.woff2') format('woff2');
+            font-weight: 700;
+        }
+
+        body {
+            background-color: #050505;
+            color: #FFFFFF;
+            font-family: 'Geist', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .card-glow {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-selected {
+            border-color: #FFFFFF !important;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .card-selected .icon-box {
+            color: #FFFFFF;
+        }
+
+        .progress-bar {
+            transition: width 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#FFFFFF",
+                        "surface": "#050505",
+                        "surface-container": "#0F0F0F",
+                        "surface-container-high": "#1A1A1A",
+                        "outline": "#2A2A2A",
+                        "on-surface": "#FFFFFF",
+                        "on-surface-variant": "#A1A1A1",
+                        "accent-teal": "#2DD4BF",
+                        "accent-amber": "#FBBF24",
+                        "accent-red": "#F87171"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "stack-xs": "4px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "stack-lg": "24px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "mono": ["JetBrains Mono"],
+                        "display": ["Geist"],
+                        "headline": ["Geist"],
+                        "body": ["Geist"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["11px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                        "headline-md": ["18px", {"lineHeight": "1.4", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            min-height: 100dvh;
+        }
+    </style>
+</head>
+<body class="bg-surface selection:bg-primary selection:text-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-xl px-margin-mobile md:px-margin-desktop py-4 flex items-center justify-between border-b border-outline">
+<div class="flex items-center gap-4">
+<span class="text-headline-md font-bold tracking-tight uppercase">Farmy</span>
+<div class="h-4 w-[1px] bg-outline"></div>
+<span class="font-mono text-label-sm text-on-surface-variant uppercase tracking-[0.2em]">Step 01/07</span>
+</div>
+<div class="w-32 md:w-48">
+<div class="w-full h-[1px] bg-outline relative">
+<div class="progress-bar absolute top-0 left-0 h-full bg-primary" style="width: 14.28%"></div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="min-h-screen pt-32 pb-40 flex flex-col items-center justify-center px-margin-mobile">
+<div class="w-full max-w-4xl">
+<div class="mb-12">
+<h1 class="font-headline text-headline-lg mb-4 max-w-xl">What brings you to Farmy?</h1>
+<p class="font-body text-on-surface-variant max-w-lg">Tailor your experience based on your role. We'll optimize the engine for your specific workflow.</p>
+</div>
+<!-- Role Selection Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+<!-- Card: Creator -->
+<button class="card-glow group relative flex flex-col items-start p-6 border border-outline bg-surface-container hover:border-on-surface-variant transition-colors text-left" onclick="toggleCard(this)">
+<div class="icon-box mb-8 text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-3xl" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div>
+<h3 class="font-headline text-headline-md mb-2">Creator</h3>
+<p class="font-body text-body-md text-on-surface-variant">Individual content artists and influencers.</p>
+</div>
+<div class="absolute top-4 right-4 opacity-0 group-[.card-selected]:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-primary" data-icon="check" style="font-variation-settings: 'wght' 600;">check</span>
+</div>
+</button>
+<!-- Card: Business -->
+<button class="card-glow group relative flex flex-col items-start p-6 border border-outline bg-surface-container hover:border-on-surface-variant transition-colors text-left" onclick="toggleCard(this)">
+<div class="icon-box mb-8 text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-3xl" data-icon="storefront">storefront</span>
+</div>
+<div>
+<h3 class="font-headline text-headline-md mb-2">Business</h3>
+<p class="font-body text-body-md text-on-surface-variant">Companies looking to scale their digital presence.</p>
+</div>
+<div class="absolute top-4 right-4 opacity-0 group-[.card-selected]:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-primary" data-icon="check" style="font-variation-settings: 'wght' 600;">check</span>
+</div>
+</button>
+<!-- Card: Agency -->
+<button class="card-glow group relative flex flex-col items-start p-6 border border-outline bg-surface-container hover:border-on-surface-variant transition-colors text-left" onclick="toggleCard(this)">
+<div class="icon-box mb-8 text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-3xl" data-icon="hub">hub</span>
+</div>
+<div>
+<h3 class="font-headline text-headline-md mb-2">Agency</h3>
+<p class="font-body text-body-md text-on-surface-variant">Full-service units managing multiple client portfolios.</p>
+</div>
+<div class="absolute top-4 right-4 opacity-0 group-[.card-selected]:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-primary" data-icon="check" style="font-variation-settings: 'wght' 600;">check</span>
+</div>
+</button>
+<!-- Card: Brand -->
+<button class="card-glow group relative flex flex-col items-start p-6 border border-outline bg-surface-container hover:border-on-surface-variant transition-colors text-left" onclick="toggleCard(this)">
+<div class="icon-box mb-8 text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-3xl" data-icon="diamond">diamond</span>
+</div>
+<div>
+<h3 class="font-headline text-headline-md mb-2">Brand</h3>
+<p class="font-body text-body-md text-on-surface-variant">Established identities focusing on vision and consistency.</p>
+</div>
+<div class="absolute top-4 right-4 opacity-0 group-[.card-selected]:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-primary" data-icon="check" style="font-variation-settings: 'wght' 600;">check</span>
+</div>
+</button>
+<!-- Card: Freelancer -->
+<button class="card-glow group relative flex flex-col items-start p-6 border border-outline bg-surface-container hover:border-on-surface-variant transition-colors text-left" onclick="toggleCard(this)">
+<div class="icon-box mb-8 text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-3xl" data-icon="person_search">person_search</span>
+</div>
+<div>
+<h3 class="font-headline text-headline-md mb-2">Freelancer</h3>
+<p class="font-body text-body-md text-on-surface-variant">Independent professionals managing their own craft.</p>
+</div>
+<div class="absolute top-4 right-4 opacity-0 group-[.card-selected]:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-primary" data-icon="check" style="font-variation-settings: 'wght' 600;">check</span>
+</div>
+</button>
+<!-- Card: Marketing Team -->
+<button class="card-glow group relative flex flex-col items-start p-6 border border-outline bg-surface-container hover:border-on-surface-variant transition-colors text-left" onclick="toggleCard(this)">
+<div class="icon-box mb-8 text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-3xl" data-icon="groups">groups</span>
+</div>
+<div>
+<h3 class="font-headline text-headline-md mb-2">Marketing Team</h3>
+<p class="font-body text-body-md text-on-surface-variant">Internal departments driving growth and campaigns.</p>
+</div>
+<div class="absolute top-4 right-4 opacity-0 group-[.card-selected]:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-primary" data-icon="check" style="font-variation-settings: 'wght' 600;">check</span>
+</div>
+</button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar / Sticky Footer -->
+<footer class="fixed bottom-0 left-0 w-full bg-surface/90 backdrop-blur-xl border-t border-outline">
+<div class="max-w-4xl mx-auto px-margin-mobile py-6 flex items-center justify-between">
+<button class="flex items-center gap-2 font-mono text-label-sm text-on-surface-variant hover:text-on-surface transition-colors uppercase">
+<span class="material-symbols-outlined text-[16px]" data-icon="arrow_back">arrow_back</span>
+            Back
+        </button>
+<div class="flex items-center gap-6">
+<div class="hidden md:block font-mono text-label-sm text-on-surface-variant">
+                Press <span class="px-1.5 py-0.5 border border-outline">ENTER</span> to continue
+            </div>
+<button class="px-12 py-3 bg-primary text-surface font-headline font-bold uppercase tracking-wider hover:opacity-90 active:scale-[0.98] transition-all disabled:opacity-20 disabled:grayscale disabled:cursor-not-allowed" disabled="" id="continue-btn">
+                Continue
+            </button>
+</div>
+</div>
+</footer>
+<script>
+    function toggleCard(element) {
+        const cards = document.querySelectorAll('.card-glow');
+        
+        cards.forEach(card => {
+            if(card !== element) card.classList.remove('card-selected');
+        });
+        
+        element.classList.toggle('card-selected');
+        
+        const continueBtn = document.getElementById('continue-btn');
+        const anySelected = document.querySelector('.card-selected');
+        if (anySelected) {
+            continueBtn.removeAttribute('disabled');
+        } else {
+            continueBtn.setAttribute('disabled', 'true');
+        }
+    }
+
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            const continueBtn = document.getElementById('continue-btn');
+            if (!continueBtn.disabled) {
+                continueBtn.click();
+            }
+        }
+    });
+</script>
+</body></html>

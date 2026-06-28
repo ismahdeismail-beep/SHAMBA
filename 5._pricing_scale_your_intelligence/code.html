@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Farmy | Pricing &amp; Plans</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#FFFFFF",
+                    "on-primary": "#050505",
+                    "surface": "#050505",
+                    "on-surface": "#E2E2E2",
+                    "surface-container": "#131313",
+                    "surface-container-high": "#1C1C1C",
+                    "surface-container-highest": "#282828",
+                    "outline": "#333333",
+                    "outline-variant": "#222222",
+                    "accent-teal": "#2DD4BF",
+                    "accent-amber": "#FBBF24",
+                    "accent-red": "#F87171",
+                    "on-surface-variant": "#A3A3A3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0px",
+                    "lg": "2px",
+                    "xl": "4px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "gutter": "16px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "32px",
+                    "container-max": "1200px"
+            },
+            "fontFamily": {
+                    "sans": ["Geist", "sans-serif"],
+                    "headline": ["Geist", "sans-serif"],
+                    "mono": ["JetBrains Mono", "monospace"]
+            },
+            "fontSize": {
+                    "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.03em", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "1.4", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "1.6", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #050505;
+            color: #E2E2E2;
+            font-family: 'Geist', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .lean-border {
+            border: 1px solid #222222;
+        }
+        .lean-card {
+            background: #0A0A0A;
+            border: 1px solid #222222;
+            transition: border-color 0.2s ease;
+        }
+        .lean-card:hover {
+            border-color: #444444;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            font-size: 20px;
+        }
+        .active-pill {
+            background: #FFFFFF;
+            color: #050505;
+        }
+        /* Strict 4px spacing visual rhythm */
+        .py-unit { padding-top: 4px; padding-bottom: 4px; }
+        .px-unit { padding-left: 4px; padding-right: 4px; }
+        .gap-unit { gap: 4px; }
+    </style>
+</head>
+<body class="selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant">
+<div class="max-w-container-max mx-auto h-16 px-margin-mobile flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">agriculture</span>
+<span class="text-headline-md font-bold tracking-tight text-primary">Farmy</span>
+</div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Features</a>
+<a class="text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Solutions</a>
+<a class="text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Resources</a>
+<a class="text-body-md font-bold text-primary" href="#">Pricing</a>
+</nav>
+<button class="bg-primary text-on-primary px-5 py-2 text-label-sm uppercase tracking-widest hover:opacity-90 active:scale-95 transition-all">
+            Get Started
+        </button>
+</div>
+</header>
+<main class="pt-32 pb-20">
+<!-- Hero Section -->
+<section class="max-w-container-max mx-auto px-margin-mobile text-center mb-20">
+<h1 class="text-display mb-6">Scale your vision.</h1>
+<p class="text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-12">
+            High-performance AI infrastructure for industrial agriculture. Engineered for reliability, speed, and precision.
+        </p>
+<!-- Pricing Toggle -->
+<div class="flex items-center justify-center gap-4 mb-16">
+<span class="text-label-sm text-on-surface-variant uppercase">Monthly</span>
+<div class="w-12 h-6 bg-surface-container border border-outline-variant p-1 cursor-pointer relative flex items-center" id="pricing-toggle">
+<div class="w-4 h-4 bg-primary transition-all duration-200 transform translate-x-0" id="toggle-knob"></div>
+</div>
+<span class="text-label-sm text-primary flex items-center gap-2 uppercase">
+                Yearly <span class="bg-accent-teal/10 text-accent-teal px-2 py-0.5 text-[10px] font-bold">SAVE 20%</span>
+</span>
+</div>
+</section>
+<!-- Pricing Grid -->
+<section class="max-w-container-max mx-auto px-margin-mobile grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-32">
+<!-- Free -->
+<div class="lean-card p-8 flex flex-col h-full">
+<div class="mb-12">
+<h3 class="text-label-sm uppercase tracking-widest text-on-surface-variant mb-4">Starter</h3>
+<div class="flex items-baseline gap-1">
+<span class="text-4xl font-bold">$0</span>
+<span class="text-on-surface-variant text-label-sm">/MO</span>
+</div>
+</div>
+<ul class="flex-grow space-y-4 mb-12">
+<li class="flex items-center gap-3 text-on-surface text-body-md">
+<span class="material-symbols-outlined text-primary">check_small</span>
+<span>100 AI credits</span>
+</li>
+<li class="flex items-center gap-3 text-on-surface text-body-md">
+<span class="material-symbols-outlined text-primary">check_small</span>
+<span>Single seat</span>
+</li>
+<li class="flex items-center gap-3 text-on-surface-variant text-body-md opacity-30">
+<span class="material-symbols-outlined">close_small</span>
+<span>Automations</span>
+</li>
+</ul>
+<button class="w-full border border-outline py-4 text-label-sm uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-all">Select</button>
+</div>
+<!-- Creator -->
+<div class="lean-card p-8 flex flex-col h-full">
+<div class="mb-12">
+<h3 class="text-label-sm uppercase tracking-widest text-on-surface-variant mb-4">Creator</h3>
+<div class="flex items-baseline gap-1">
+<span class="text-4xl font-bold" data-price-monthly="19" data-price-yearly="15">$19</span>
+<span class="text-on-surface-variant text-label-sm">/MO</span>
+</div>
+</div>
+<ul class="flex-grow space-y-4 mb-12">
+<li class="flex items-center gap-3 text-on-surface text-body-md">
+<span class="material-symbols-outlined text-primary">check_small</span>
+<span>2.5k AI credits</span>
+</li>
+<li class="flex items-center gap-3 text-on-surface text-body-md">
+<span class="material-symbols-outlined text-primary">check_small</span>
+<span>3 user seats</span>
+</li>
+<li class="flex items-center gap-3 text-on-surface text-body-md">
+<span class="material-symbols-outlined text-primary">check_small</span>
+<span>Base flows</span>
+</li>
+</ul>
+<button class="w-full border border-outline py-4 text-label-sm uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-all">Select</button>
+</div>
+<!-- Professional (Featured) -->
+<div class="lean-card p-8 flex flex-col h-full border-primary relative">
+<div class="absolute -top-px left-1/2 -translate-x-1/2 bg-primary text-on-primary px-3 py-1 text-[10px] font-bold tracking-[0.2em] uppercase">Popular</div>
+<div class="mb-12">
+<h3 class="text-label-sm uppercase tracking-widest text-primary mb-4">Pro</h3>
+<div class="flex items-baseline gap-1">
+<span class="text-4xl font-bold" data-price-monthly="49" data-price-yearly="39">$49</span>
+<span class="text-on-surface-variant text-label-sm">/MO</span>
+</div>
+</div>
+<ul class="flex-grow space-y-4 mb-12">
+<li class="flex items-center gap-3 text-on-surface text-body-md">
+<span class="material-symbols-outlined text-accent-teal">check_small</span>
+<span>10k AI credits</span>
+</li>
+<li class="flex items-center gap-3 text-on-surface text-body-md">
+<span class="material-symbols-outlined text-accent-teal">check_small</span>
+<span>10 user seats</span>
+</li>
+<li class="flex items-center gap-3 text-on-surface text-body-md">
+<span class="material-symbols-outlined text-accent-teal">check_small</span>
+<span>Full automation</span>
+</li>
+</ul>
+<button class="w-full bg-primary text-on-primary py-4 text-label-sm uppercase tracking-widest hover:opacity-90 transition-all">Get Pro</button>
+</div>
+<!-- Business -->
+<div class="lean-card p-8 flex flex-col h-full">
+<div class="mb-12">
+<h3 class="text-label-sm uppercase tracking-widest text-on-surface-variant mb-4">Business</h3>
+<div class="flex items-baseline gap-1">
+<span class="text-4xl font-bold" data-price-monthly="99" data-price-yearly="79">$99</span>
+<span class="text-on-surface-variant text-label-sm">/MO</span>
+</div>
+</div>
+<ul class="flex-grow space-y-4 mb-12">
+<li class="flex items-center gap-3 text-on-surface text-body-md">
+<span class="material-symbols-outlined text-primary">check_small</span>
+<span>50k AI credits</span>
+</li>
+<li class="flex items-center gap-3 text-on-surface text-body-md">
+<span class="material-symbols-outlined text-primary">check_small</span>
+<span>Unlimited seats</span>
+</li>
+<li class="flex items-center gap-3 text-on-surface text-body-md">
+<span class="material-symbols-outlined text-primary">check_small</span>
+<span>Custom nodes</span>
+</li>
+</ul>
+<button class="w-full border border-outline py-4 text-label-sm uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-all">Select</button>
+</div>
+<!-- Enterprise -->
+<div class="lean-card p-8 flex flex-col h-full">
+<div class="mb-12">
+<h3 class="text-label-sm uppercase tracking-widest text-on-surface-variant mb-4">Enterprise</h3>
+<div class="flex items-baseline gap-1">
+<span class="text-3xl font-bold">Custom</span>
+</div>
+</div>
+<ul class="flex-grow space-y-4 mb-12">
+<li class="flex items-center gap-3 text-on-surface text-body-md">
+<span class="material-symbols-outlined text-primary">check_small</span>
+<span>SLA Guaranteed</span>
+</li>
+<li class="flex items-center gap-3 text-on-surface text-body-md">
+<span class="material-symbols-outlined text-primary">check_small</span>
+<span>Direct API access</span>
+</li>
+<li class="flex items-center gap-3 text-on-surface text-body-md">
+<span class="material-symbols-outlined text-primary">check_small</span>
+<span>On-prem nodes</span>
+</li>
+</ul>
+<button class="w-full border border-outline py-4 text-label-sm uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-all">Contact</button>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="max-w-2xl mx-auto px-margin-mobile mb-32">
+<h2 class="text-headline-lg text-center mb-16">Infrastructure FAQ</h2>
+<div class="divide-y divide-outline-variant">
+<div class="py-6 cursor-pointer group" onclick="toggleFaq(this)">
+<div class="flex justify-between items-center">
+<h4 class="text-body-lg font-medium text-primary">What defines an AI credit?</h4>
+<span class="material-symbols-outlined transition-transform duration-200">add</span>
+</div>
+<div class="faq-content hidden pt-4 text-body-md text-on-surface-variant">
+                    One credit corresponds to one inference cycle on our neural processing units. Detailed reports or complex soil analysis may require multiple cycles.
+                </div>
+</div>
+<div class="py-6 cursor-pointer group" onclick="toggleFaq(this)">
+<div class="flex justify-between items-center">
+<h4 class="text-body-lg font-medium text-primary">Can we scale nodes dynamically?</h4>
+<span class="material-symbols-outlined transition-transform duration-200">add</span>
+</div>
+<div class="faq-content hidden pt-4 text-body-md text-on-surface-variant">
+                    Yes. Business and Enterprise customers can toggle dynamic scaling for high-demand seasons with 99.9% uptime guarantees.
+                </div>
+</div>
+<div class="py-6 cursor-pointer group" onclick="toggleFaq(this)">
+<div class="flex justify-between items-center">
+<h4 class="text-body-lg font-medium text-primary">Data privacy protocols?</h4>
+<span class="material-symbols-outlined transition-transform duration-200">add</span>
+</div>
+<div class="faq-content hidden pt-4 text-body-md text-on-surface-variant">
+                    Farmy utilizes SOC2 compliant end-to-end encryption. Your agricultural data is never used to train global models without explicit consent.
+                </div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface border-t border-outline-variant">
+<div class="max-w-container-max mx-auto py-16 px-margin-mobile grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="col-span-1">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">agriculture</span>
+<span class="text-headline-md font-bold tracking-tight text-primary">Farmy</span>
+</div>
+<p class="text-label-sm text-on-surface-variant uppercase tracking-wider leading-relaxed">High-velocity AI for industrial agriculture management.</p>
+</div>
+<div>
+<h5 class="text-label-sm font-bold text-primary mb-6 uppercase tracking-widest">Platform</h5>
+<ul class="space-y-4">
+<li><a class="text-label-sm text-on-surface-variant hover:text-primary transition-colors uppercase" href="#">Engine</a></li>
+<li><a class="text-label-sm text-on-surface-variant hover:text-primary transition-colors uppercase" href="#">Nodes</a></li>
+<li><a class="text-label-sm text-primary uppercase border-b border-primary" href="#">Pricing</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-label-sm font-bold text-primary mb-6 uppercase tracking-widest">System</h5>
+<ul class="space-y-4">
+<li><a class="text-label-sm text-on-surface-variant hover:text-primary transition-colors uppercase" href="#">Status</a></li>
+<li><a class="text-label-sm text-on-surface-variant hover:text-primary transition-colors uppercase" href="#">Docs</a></li>
+<li><a class="text-label-sm text-on-surface-variant hover:text-primary transition-colors uppercase" href="#">API</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-label-sm font-bold text-primary mb-6 uppercase tracking-widest">Connect</h5>
+<ul class="space-y-4">
+<li><a class="text-label-sm text-on-surface-variant hover:text-primary transition-colors uppercase" href="#">LinkedIn</a></li>
+<li><a class="text-label-sm text-on-surface-variant hover:text-primary transition-colors uppercase" href="#">X / Twitter</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-mobile py-8 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">© 2024 Farmy AI. Industrial Grade.</p>
+<div class="flex gap-6">
+<a class="text-[10px] text-on-surface-variant hover:text-primary uppercase tracking-widest" href="#">Privacy</a>
+<a class="text-[10px] text-on-surface-variant hover:text-primary uppercase tracking-widest" href="#">Terms</a>
+</div>
+</div>
+</footer>
+<!-- Bottom Nav (Mobile Only) -->
+<div class="fixed bottom-0 left-0 right-0 h-16 bg-surface border-t border-outline-variant md:hidden flex justify-around items-center px-4 z-50">
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[9px] uppercase font-bold tracking-tighter">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="text-[9px] uppercase font-bold tracking-tighter">Pricing</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">dataset</span>
+<span class="text-[9px] uppercase font-bold tracking-tighter">Tools</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[9px] uppercase font-bold tracking-tighter">Settings</span>
+</button>
+</div>
+<script>
+    // Pricing Toggle Logic
+    const toggle = document.getElementById('pricing-toggle');
+    const knob = document.getElementById('toggle-knob');
+    const prices = document.querySelectorAll('[data-price-monthly]');
+    let isYearly = false;
+
+    toggle.addEventListener('click', () => {
+        isYearly = !isYearly;
+        knob.style.transform = isYearly ? 'translateX(24px)' : 'translateX(0px)';
+        knob.style.backgroundColor = isYearly ? '#2DD4BF' : '#FFFFFF'; // Teal accent when active
+        
+        prices.forEach(el => {
+            const monthly = el.getAttribute('data-price-monthly');
+            const yearly = el.getAttribute('data-price-yearly');
+            el.innerText = isYearly ? `$${yearly}` : `$${monthly}`;
+        });
+    });
+
+    // FAQ Accordion Logic
+    function toggleFaq(element) {
+        const content = element.querySelector('.faq-content');
+        const icon = element.querySelector('.material-symbols-outlined');
+        const isHidden = content.classList.contains('hidden');
+        
+        // Simple toggle
+        if (isHidden) {
+            content.classList.remove('hidden');
+            icon.innerText = 'remove';
+            icon.classList.add('text-primary');
+        } else {
+            content.classList.add('hidden');
+            icon.innerText = 'add';
+            icon.classList.remove('text-primary');
+        }
+    }
+</script>
+</body></html>

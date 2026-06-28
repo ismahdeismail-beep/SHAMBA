@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Farmy OS | Unified Inbox</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Geist:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            font-size: 20px;
+        }
+        .filled-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 0px;
+        }
+        .active-convo {
+            background-color: #0f0f0f;
+            border-left: 2px solid #FFFFFF;
+        }
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            background: rgba(5, 5, 5, 0.8);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "background": "#050505",
+                      "surface": "#050505",
+                      "surface-container": "#0f0f0f",
+                      "surface-container-low": "#0a0a0a",
+                      "surface-container-high": "#141414",
+                      "surface-container-highest": "#1a1a1a",
+                      "surface-container-lowest": "#030303",
+                      "primary": "#FFFFFF",
+                      "on-primary": "#050505",
+                      "secondary": "#a3a3a3",
+                      "on-secondary": "#050505",
+                      "outline": "#262626",
+                      "outline-variant": "#1a1a1a",
+                      "on-surface": "#FFFFFF",
+                      "on-surface-variant": "#737373",
+                      "accent-teal": "#2dd4bf",
+                      "accent-amber": "#fbbf24",
+                      "accent-red": "#f87171"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0rem",
+                      "lg": "0rem",
+                      "xl": "0rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "16px",
+                      "margin-mobile": "16px",
+                      "stack-sm": "8px",
+                      "container-max": "1440px",
+                      "stack-xs": "4px",
+                      "margin-desktop": "32px",
+                      "stack-md": "16px",
+                      "stack-lg": "24px",
+                      "unit": "4px"
+              },
+              "fontFamily": {
+                      "display": ["Geist"],
+                      "label-sm": ["Geist"],
+                      "body-md": ["Geist"],
+                      "headline-md": ["Geist"],
+                      "mono": ["JetBrains Mono"],
+                      "body-lg": ["Geist"],
+                      "headline-lg-mobile": ["Geist"],
+                      "headline-lg": ["Geist"]
+              },
+              "fontSize": {
+                      "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "body-md": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                      "headline-md": ["20px", {"lineHeight": "1.4", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                      "mono": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "body-lg": ["16px", {"lineHeight": "1.6", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.03em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary selection:text-on-primary antialiased overflow-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full bg-background border-b border-outline flex justify-between items-center h-14 px-margin-mobile md:px-margin-desktop z-50">
+<div class="flex items-center gap-stack-md">
+<span class="material-symbols-outlined text-primary">terminal</span>
+<h1 class="font-display text-headline-md font-bold tracking-tighter uppercase">FARMY</h1>
+</div>
+<div class="hidden md:flex items-center gap-8 h-full">
+<nav class="flex items-center gap-6 h-full font-label-sm text-label-sm uppercase tracking-widest">
+<a class="text-on-surface-variant hover:text-primary transition-colors px-1" href="#">Dashboard</a>
+<a class="text-primary font-bold border-b border-primary h-full flex items-center" href="#">Inbox</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors px-1" href="#">Analytics</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors px-1" href="#">Team</a>
+</nav>
+<div class="w-8 h-8 overflow-hidden border border-outline">
+<img class="w-full h-full object-cover grayscale brightness-75" data-alt="Executive portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyZW7X3IKOiq4316ay_hmLtVLgBNjXtJVB8uCSo0iMibUDns2bvn1StTb_5CNJNWYWBtqM1WAkClNT3Ja1QZa9jlzJiPJS09iXhTbIYzqQzJV3deocbPsSsO1D_ssUVNPNbttMYKSyTx3vvkYsx152D3TQxH6Tr1iCVPh7DiRX7nkO7BHBd5Rq3kldCOh0zeKgQsy_9L6gPz44ycqLnS_pLKpOjgtq7JHKSIqd0L8rPFchEBre901j2jYdVv2OP8MaOVDpjc4bAKk"/>
+</div>
+</div>
+<div class="md:hidden flex items-center">
+<span class="material-symbols-outlined">menu</span>
+</div>
+</header>
+<main class="flex h-screen pt-14 pb-16 md:pb-0">
+<!-- Sidebar Navigation -->
+<aside class="hidden md:flex flex-col w-64 border-r border-outline bg-surface-container-lowest shrink-0">
+<div class="p-stack-md flex flex-col gap-1">
+<button class="flex items-center gap-3 px-stack-md py-3 bg-surface-container-high text-on-surface">
+<span class="material-symbols-outlined filled-icon text-primary">inbox</span>
+<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider">All Messages</span>
+<span class="ml-auto bg-primary text-on-primary text-[10px] px-1.5 py-0.5 font-mono">24</span>
+</button>
+<button class="flex items-center gap-3 px-stack-md py-3 text-on-surface-variant hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined">alternate_email</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Mentions</span>
+</button>
+<button class="flex items-center gap-3 px-stack-md py-3 text-on-surface-variant hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">DMs</span>
+</button>
+<button class="flex items-center gap-3 px-stack-md py-3 text-on-surface-variant hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined">assignment_ind</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Assigned</span>
+</button>
+</div>
+<div class="mt-auto p-stack-md border-t border-outline">
+<div class="flex items-center justify-between text-on-surface-variant mb-stack-md">
+<span class="text-[10px] font-mono uppercase tracking-[0.2em]">Platforms</span>
+<span class="material-symbols-outlined text-[16px]">add</span>
+</div>
+<div class="space-y-1">
+<div class="flex items-center gap-3 text-label-sm font-label-sm p-2 hover:bg-surface-container-low">
+<span class="w-1 h-3 bg-accent-teal"></span>
+<span class="uppercase tracking-widest text-[10px]">Twitter / X</span>
+</div>
+<div class="flex items-center gap-3 text-label-sm font-label-sm p-2 hover:bg-surface-container-low">
+<span class="w-1 h-3 bg-accent-teal"></span>
+<span class="uppercase tracking-widest text-[10px]">LinkedIn</span>
+</div>
+<div class="flex items-center gap-3 text-label-sm font-label-sm p-2 hover:bg-surface-container-low">
+<span class="w-1 h-3 bg-accent-red"></span>
+<span class="uppercase tracking-widest text-[10px]">Email (Support)</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Message List -->
+<section class="flex flex-col w-full md:w-80 lg:w-96 border-r border-outline bg-background shrink-0">
+<div class="p-4 border-b border-outline flex items-center justify-between">
+<h2 class="font-display text-headline-md font-bold uppercase tracking-tight">Inbox</h2>
+<span class="material-symbols-outlined text-on-surface-variant">filter_list</span>
+</div>
+<div class="flex-1 overflow-y-auto">
+<!-- Convo Item 1 -->
+<div class="p-4 border-b border-outline active-convo cursor-pointer">
+<div class="flex items-start gap-4">
+<div class="relative shrink-0">
+<img class="w-12 h-12 grayscale border border-outline" data-alt="Avatar 1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAT_XQx1p9yPZ9SN77WxAh8TDXcD6vEuQNxZ3yYKQWdeX_sRC-zFvbYNTcJjd5pVItjMz_bJBTq32kkPoYxk-jesJmH33WgMqbfTYWRHchWbKmNoG_NKF1betg6fqD8Maax98JNO9Rl0YIPUe6S3qYqF2tyIxq-LmCndY-RFWOlIuGj0U8FaHnLpA5EX9PSjUEN0lSpQDrg3NhHitkCiUx7xry1MyDK91SWZgnY3VD_MIxRVWyYwjd_Q2JN1AO_yY5uTfvi7Z-92gg"/>
+<div class="absolute -bottom-1 -right-1 w-5 h-5 bg-background flex items-center justify-center border border-outline">
+<span class="material-symbols-outlined text-[12px] text-accent-teal filled-icon">post</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-1">
+<span class="font-bold text-on-surface truncate uppercase text-xs tracking-wider">Alex Rivera</span>
+<span class="text-[10px] font-mono text-on-surface-variant">12:45 PM</span>
+</div>
+<p class="text-on-surface-variant text-label-sm truncate font-medium">Loved the recent update on OS v4.2! Can we discuss enterprise pricing?</p>
+</div>
+</div>
+</div>
+<!-- Convo Item 2 -->
+<div class="p-4 border-b border-outline hover:bg-surface-container-low cursor-pointer">
+<div class="flex items-start gap-4">
+<div class="relative shrink-0">
+<img class="w-12 h-12 grayscale border border-outline" data-alt="Avatar 2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrhXgDhRyXbuA_Sk_eyh8Ewa7CFT-l2O4d-xZAMOKqgxNEAwRwn5S_tZcZMNaXoVjL63hVLpUFcX3nOTVCcraDeHFSA_majnuCRW-ELl26HaRP5iaAg_8XLT5F3w9L3NQeZsrZiRT_707m9kJl61TmZ5Atyl6jRPADA85TBfARmfWHerudMapsyOtyopKE5yQKN7_XbY_AjE4C7obvoqUMPYQE1CRxiUztgs1UUY3Dfr5WLbLkCiTUoioj-R5nmon7tmjoraC6oyQ"/>
+<div class="absolute -bottom-1 -right-1 w-5 h-5 bg-background flex items-center justify-center border border-outline">
+<span class="material-symbols-outlined text-[12px] text-accent-teal filled-icon">work</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-1">
+<span class="font-bold text-on-surface truncate uppercase text-xs tracking-wider">Sarah Chen</span>
+<span class="text-[10px] font-mono text-on-surface-variant">10:12 AM</span>
+</div>
+<p class="text-on-surface-variant text-label-sm truncate">Mentions you in a post: "Farmy OS is literally changing how we handle PR."</p>
+</div>
+</div>
+</div>
+<!-- Convo Item 3 -->
+<div class="p-4 border-b border-outline hover:bg-surface-container-low cursor-pointer">
+<div class="flex items-start gap-4">
+<div class="relative shrink-0">
+<img class="w-12 h-12 grayscale border border-outline" data-alt="Avatar 3" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPYxAuDRBS2xdaWAltlmRm-7O0rLZABpCTqeRPmoZMUlx0708Oxh_4AeLUNkaMMvoANnkV5pR6gf90AMbvFY28-fiVho_83Ry6_jGzFJXJWuG5wLYjy9WNjakVLcDx9bu397CpsFN2dbx25paR-dEdATTX5PiS_NSV2_t1amMguUGCs2aNl_luGjPZR5F6uyE1wMc8E_ZzD-XeuX0mTYQhCHWaPPOi8ZYQL6EmsxXoDKvKSUhhqsBMM8CNL4w-Ftg0N70VE3ezCig"/>
+<div class="absolute -bottom-1 -right-1 w-5 h-5 bg-background flex items-center justify-center border border-outline">
+<span class="material-symbols-outlined text-[12px] text-accent-red filled-icon">mail</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-1">
+<span class="font-bold text-on-surface truncate uppercase text-xs tracking-wider">Jordan Smith</span>
+<span class="text-[10px] font-mono text-on-surface-variant">Yesterday</span>
+</div>
+<p class="text-on-surface-variant text-label-sm truncate">Re: Support Ticket #4592 - API keys not regenerating properly...</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Conversation View -->
+<section class="hidden lg:flex flex-col flex-1 bg-surface-container-lowest">
+<!-- Header -->
+<div class="h-16 px-6 border-b border-outline flex items-center justify-between bg-background">
+<div class="flex items-center gap-4">
+<img class="w-10 h-10 border border-outline grayscale" data-alt="Current Chat Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBl6xHubxaPNucqdDC71XTiWaeYtX_LsBsukB-qF4CW2MCampuATzWv0uMiwaVEEmZ2xETgNTeMHXEjdDhVcfvPGyY6_ll6rlUAEHj8UYKRroCEGmCiZuQJbtNiat4CrIbLUvx9NOEB604GNUDhV7WAWrBHoe4hL0qO_DeYIWDl8jsMhoGKMn6PbJQrOIQJVKRCpRYnNLUu4A2N3NVBsuqticixhun0kE0I9INwxQ4NWQyxe6-q1XUCVuk-vp1y90--0k6won1iOso"/>
+<div>
+<h3 class="font-bold text-on-surface leading-tight uppercase text-sm tracking-wider">Alex Rivera</h3>
+<p class="text-[10px] text-on-surface-variant font-mono uppercase tracking-widest">Twitter Direct Message</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary">archive</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary">delete</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary">more_vert</button>
+</div>
+</div>
+<!-- Messages Area -->
+<div class="flex-1 overflow-y-auto p-6 space-y-8 bg-[#020202]">
+<div class="flex justify-center">
+<span class="text-[10px] font-mono text-on-surface-variant uppercase tracking-widest border border-outline px-4 py-1">Session Initialized: Oct 24</span>
+</div>
+<!-- Recipient Message -->
+<div class="flex gap-4 max-w-[85%]">
+<div class="w-8 h-8 border border-outline bg-surface-container flex items-center justify-center shrink-0">
+<img class="w-full h-full object-cover grayscale brightness-125" data-alt="User profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPWt4awixNHPN6fO1Q7o-hryooUhrSpmA1k0WzC_qEBM7-krzCv0KRsa-vNRnFhKSkJmEYpFkau9LexnUhrTFBSb3jxtKGeMXuNuAEYCXUOwKbwbvDpNueLWTr4ZpCOs-gIdhdHvN2oOcDE418Fil--6WHYPC1zqWVi36b0_03aBTLcOEP_N0mrW_goVwf9vG-aI4WsrkD1G6IxdWYsSXwgyj-PWEeOP0WRDMNn5en8HdG8Js63OHo92lRsEQaD82uH07NxUZiFAQ"/>
+</div>
+<div class="space-y-1">
+<div class="p-4 bg-surface-container border border-outline">
+<p class="text-body-md text-on-surface leading-relaxed">Hello! I've been using Farmy for about a week now and the Unified Inbox is a game changer. I'm part of a large enterprise team (50+ members) and we're looking to consolidate our entire workflow here.</p>
+</div>
+<div class="p-4 bg-surface-container border border-outline">
+<p class="text-body-md text-on-surface leading-relaxed">Can you share more details on the enterprise seat pricing and if there's an SLA for support response times?</p>
+</div>
+<span class="text-[10px] font-mono text-on-surface-variant uppercase tracking-tighter">Received: 12:45 PM</span>
+</div>
+</div>
+<!-- AI Assistant Status -->
+<div class="flex items-center gap-3 px-12">
+<div class="w-1 h-1 bg-accent-teal animate-pulse"></div>
+<span class="text-[10px] font-mono italic text-on-surface-variant uppercase tracking-widest">Neural Draft Processing...</span>
+</div>
+</div>
+<!-- Composer -->
+<div class="p-4 border-t border-outline bg-background">
+<div class="mb-4">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-[16px] text-accent-teal">auto_awesome</span>
+<span class="text-[10px] font-mono uppercase tracking-[0.2em] text-on-surface-variant">Intelligence Layer</span>
+<div class="ml-auto flex gap-2">
+<button class="px-3 py-1 border border-outline text-[10px] uppercase font-mono hover:bg-surface-container transition-colors">Tactical</button>
+<button class="px-3 py-1 bg-primary text-on-primary text-[10px] uppercase font-bold font-mono">Concise</button>
+<button class="px-3 py-1 border border-outline text-[10px] uppercase font-mono hover:bg-surface-container transition-colors">Verbose</button>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="p-3 border border-outline hover:border-primary text-left bg-surface-container-low transition-all">
+<p class="text-[11px] text-on-surface-variant leading-relaxed line-clamp-1">"Acknowledged. Enterprise scaling for 50+ members..."</p>
+<span class="text-[9px] font-mono text-accent-teal mt-2 block uppercase tracking-widest">Inject Buffer</span>
+</button>
+<button class="p-3 border border-outline hover:border-primary text-left bg-surface-container-low transition-all">
+<p class="text-[11px] text-on-surface-variant leading-relaxed line-clamp-1">"Understood. SLA details for high-performance teams..."</p>
+<span class="text-[9px] font-mono text-accent-teal mt-2 block uppercase tracking-widest">Inject Buffer</span>
+</button>
+</div>
+</div>
+<div class="border border-outline bg-surface-container-lowest focus-within:border-primary">
+<textarea class="w-full bg-transparent border-none focus:ring-0 text-body-md p-4 min-h-[120px] resize-none text-on-surface placeholder:text-neutral-800" placeholder="Awaiting manual input or neural injection..."></textarea>
+<div class="p-3 flex items-center justify-between border-t border-outline">
+<div class="flex gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary">image</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary">attach_file</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary">terminal</button>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 font-bold text-xs uppercase tracking-widest flex items-center gap-3 hover:opacity-90 active:translate-y-px transition-all">
+<span>Execute</span>
+<span class="material-symbols-outlined text-[16px] filled-icon">send</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 bg-background border-t border-outline">
+<button class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[9px] font-mono uppercase mt-1 tracking-tighter">Dash</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">edit_square</span>
+<span class="text-[9px] font-mono uppercase mt-1 tracking-tighter">Content</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">insights</span>
+<span class="text-[9px] font-mono uppercase mt-1 tracking-tighter">Data</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary">
+<span class="material-symbols-outlined filled-icon">inbox</span>
+<span class="text-[9px] font-mono font-bold uppercase mt-1 tracking-tighter">Inbox</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[9px] font-mono uppercase mt-1 tracking-tighter">Team</span>
+</button>
+</nav>
+<script>
+        // Micro-interactions
+        document.querySelectorAll('.cursor-pointer').forEach(item => {
+            item.addEventListener('click', () => {
+                document.querySelectorAll('.active-convo').forEach(el => el.classList.remove('active-convo'));
+                item.classList.add('active-convo');
+            });
+        });
+
+        // Command + K listener simulation
+        document.addEventListener('keydown', (e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+                e.preventDefault();
+                console.log('Search Triggered');
+            }
+        });
+    </script>
+</body></html>
